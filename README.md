@@ -1,4 +1,4 @@
-# cs2bench
+<p align="center"><img src="docs/img/banner.webp" width="900" alt="cs2bench"></p>
 
 <p align="center">
 <a href="docs/results.md">Bütün sonuçlar</a> ·

@@ -1,4 +1,4 @@
-# cs2bench
+<p align="center"><img src="img/banner.webp" width="900" alt="cs2bench"></p>
 
 <p align="center">
 <a href="results.md">All results</a> ·
