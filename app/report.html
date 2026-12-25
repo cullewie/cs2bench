@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2 Latency Test by cullewie</title>
+<style>
+:root{color-scheme:dark;--page:#1f1f1f;--card:#2b2b2b;--ink:#fff;--muted:#c4c4c4;--grid:#4a4a4a;--a:#2196f3;--b:#f5822a;--c:#ffc107}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 "Segoe UI","Noto Sans",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}
+h1 small{font-size:14px;font-weight:400;color:var(--muted)}
+h2{font-size:16px;margin:0 0 4px}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border-radius:8px;padding:16px;margin:16px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+button,select{background:var(--card);color:var(--ink);border:1px solid var(--grid);border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:4px 0 8px;font-size:13px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:inherit}
+svg text.m{fill:var(--muted)}
+.bar:hover rect.v,.bar:focus rect.v{filter:brightness(1.2)}
+.bar{outline:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--grid)}
+th{font-weight:600;color:var(--muted)}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tr.control td{font-weight:600}
+.numbers th:nth-child(2),.numbers td:nth-child(2){text-align:right}
+.numbers{width:100%}
+#changed th,#changed td{text-align:left}
+[hidden]{display:none}
+#tip{position:fixed;pointer-events:none;background:#111;border:1px solid var(--grid);border-radius:6px;padding:8px 10px;font-size:13px;opacity:0;max-width:340px;z-index:5}
+#tip b{font-variant-numeric:tabular-nums;margin-right:6px}
+summary{cursor:pointer;font-weight:600}
+ul{margin:8px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>CS2 Latency Test <small>by cullewie</small></h1>
+<p class="muted" id="sub"></p>
+<div class="card" id="result"></div>
+<div class="card" id="changedCard" hidden><h2>Değişen ayarlar</h2><p class="muted" id="changedNote"></p><div class="scroll"><table id="changed"></table></div></div>
+<div class="card" id="compareCard" hidden><h2>Önce ve sonra</h2><div class="scroll"><table id="compare"></table></div></div>
+<div class="filters" id="filters" role="group" aria-label="Ayar grubu"></div>
+<div id="charts"></div>
+<div class="card">
+<h2>Zaman içinde kararlılık</h2>
+<p class="muted">Benchmark haritasının aynı 100 saniyesi, saniye saniye. Her çizgi, o ölçümün bütün kayıtlarının ortalamasıdır; en uzun karede kayıtların en büyüğü alınır.</p>
+<select id="pick" aria-label="Seçenek"></select>
+<div class="legend" id="lineLegend"></div>
+<div id="lines"></div>
+</div>
+<div class="card" id="allCard"><h2>Bütün değerler</h2><div class="scroll"><table id="table"></table></div></div>
+<div class="card" id="skipped" hidden><h2>Ölçülemeyen seçenekler</h2><ul></ul></div>
+<div class="card"><details><summary>Bilgisayar ve mevcut ayarlar</summary><ul id="pc"></ul></details></div>
+<div class="card" id="biosCard" hidden><details><summary>BIOS ayarları</summary><div class="scroll"><table id="bios"></table></div></details></div>
+</main>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">"__VERI__"</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; };
+const sv = (tag, attrs, text) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; };
+const num = (v, d) => v === null || v === undefined ? "–" : v.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = v => (Math.abs(v) < 0.05 ? "" : v < 0 ? "−" : "+") + "%" + num(Math.abs(v), 1);
+const control = D.Satirlar.find(r => r.Key === D.Kontrol);
+let group = "";
+
+const tip = $("tip");
+function showTip(x, y, title, rows) {
+  tip.replaceChildren(el("div", {}, title), ...rows.map(r => { const d = el("div"); if (r[2]) d.append(el("i", { style: `display:inline-block;width:12px;height:3px;margin:0 6px 4px 0;background:${r[2]}` })); d.append(el("b", {}, r[0]), document.createTextNode(r[1])); return d; }));
+  tip.style.opacity = 1;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x + 14)) + "px"; tip.style.top = Math.max(8, Math.min(innerHeight - h - 8, y + 14)) + "px";
+}
+const hideTip = () => { tip.style.opacity = 0; };
+
+// Horizontal bars, one group per option, the control in bold. series: [field, name, colour, digits]; decides: the difference in this field that counts is written at the right
+function bars(title, note, series, rows, descending, decides) {
+  const have = rows.filter(r => r[series[0][0]] !== null && r[series[0][0]] !== undefined).sort((p, q) => D.Degisim ? (q === control) - (p === control) : (p[series[0][0]] - q[series[0][0]]) * (descending ? -1 : 1));
+  const card = el("div", { class: "card" }); card.append(el("h2", {}, title)); if (note) card.append(el("p", { class: "muted" }, note));
+  if (!have.length) { card.append(el("p", {}, "Ölçüm yok")); return card; }
+  if (series.length > 1) { const l = el("div", { class: "legend" }); for (const s of series) { const x = el("span"); x.append(el("i", { style: "background:" + s[2] }), document.createTextNode(s[1])); l.append(x); } card.append(l); }
+  const W = 1000, L = 270, R = 150, bh = 11, gap = 13, step = series.length * (bh + 2) + gap, H = have.length * step + 8;
+  const max = Math.max(...have.flatMap(r => series.map(s => r[s[0]] || 0))), scale = (W - L - R) / max;
+  const g = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title });
+  g.append(sv("path", { d: `M${L} 0V${H}`, stroke: "var(--grid)" }));
+  have.forEach((r, i) => {
+    const y = 6 + i * step, own = r.Key === D.Kontrol, mid = y + (step - gap) / 2 + 4;
+    const b = sv("g", { class: "bar", tabindex: 0 });
+    b.append(sv("rect", { x: 0, y: y - gap / 2, width: W, height: step, fill: "transparent" }));
+    b.append(sv("text", { x: L - 10, y: mid, "text-anchor": "end", "font-size": 12.5, "font-weight": own ? 700 : 400 }, r.Key));
+    series.forEach((s, k) => {
+      const v = r[s[0]] || 0, w = Math.max(1, v * scale), yy = y + k * (bh + 2);
+      b.append(sv("rect", { class: "v", x: L, y: yy, width: w, height: bh, rx: 2, fill: s[2] }));
+      b.append(sv("text", { x: L + w + 6, y: yy + bh - 1.5, "font-size": 11, "font-weight": 600 }, num(v, s[3])));
+    });
+    const diff = decides && !own ? r[decides + "Diff"] : 0;
+    if (decides && Math.abs(diff) > r[decides + "Limit"]) b.append(sv("text", { class: "m", x: W - 4, y: mid, "text-anchor": "end", "font-size": 12 }, pct(diff) + (diff < 0 ? " daha iyi" : " daha kötü")));
+    const c = (x, y) => showTip(x, y, r.Key, series.map(s => [num(r[s[0]], s[3]), s[1] + (own || !control || !control[s[0]] ? "" : " (" + pct(100 * (r[s[0]] / control[s[0]] - 1)) + ")"), s[2]]));
+    b.addEventListener("pointermove", e => c(e.clientX, e.clientY)); b.addEventListener("pointerleave", hideTip);
+    b.addEventListener("focus", () => { const q = b.getBoundingClientRect(); c(q.left + q.width / 3, q.top); }); b.addEventListener("blur", hideTip);
+    g.append(b);
+  });
+  card.append(g); return card;
+}
+
+// per second over all recordings of one option: [longest frame, average latency]
+function curve(key) {
+  const all = D.Olcumler.filter(o => o.Key === key).flatMap(o => o.Recordings).map(r => r.Series.split(";").map(s => s.split(",").map(Number)));
+  const n = Math.min(...all.map(s => s.length));
+  return Array.from({ length: n }, (_, i) => [Math.max(...all.map(s => s[i][0])), all.reduce((t, s) => t + s[i][2], 0) / all.length]);
+}
+function lines(title, field, own, base, key) {
+  const W = 1000, H = 190, L = 44, R = 12, T = 26, B = 22, n = Math.max(own.length, base.length);
+  const max = Math.max(...own.map(v => v[field]), ...base.map(v => v[field])) * 1.08, unit = [0.5, 1, 2, 5, 10, 20, 50].find(u => max / u <= 5) || 100;
+  const x = i => L + i / (n - 1) * (W - L - R), y = v => H - B - v / max * (H - T - B);
+  const g = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title });
+  g.append(sv("text", { x: 0, y: 14, "font-size": 13, "font-weight": 600 }, title));
+  for (let v = 0; v <= max; v += unit) { g.append(sv("path", { d: `M${L} ${y(v)}H${W - R}`, stroke: "var(--grid)", "stroke-width": v ? .6 : 1 })); g.append(sv("text", { class: "m", x: L - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 11 }, num(v, unit < 1 ? 1 : 0))); }
+  for (let s = 0; s < n; s += 20) g.append(sv("text", { class: "m", x: x(s), y: H - 5, "text-anchor": "middle", "font-size": 11 }, s + " s"));
+  const path = d => "M" + d.map((v, i) => x(i).toFixed(1) + " " + y(v[field]).toFixed(1)).join("L");
+  g.append(sv("path", { d: path(base), fill: "none", stroke: "var(--b)", "stroke-width": 2, "stroke-linejoin": "round" }));
+  if (own !== base) g.append(sv("path", { d: path(own), fill: "none", stroke: "var(--a)", "stroke-width": 2, "stroke-linejoin": "round" }));
+  const hair = sv("path", { stroke: "var(--muted)", "stroke-width": 1, opacity: 0 }); g.append(hair);
+  g.addEventListener("pointermove", e => {
+    const q = g.getBoundingClientRect(), i = Math.round(((e.clientX - q.left) / q.width * W - L) / (W - L - R) * (n - 1));
+    if (i < 0 || i >= n) { hair.setAttribute("opacity", 0); hideTip(); return; }
+    hair.setAttribute("d", `M${x(i)} ${T}V${H - B}`); hair.setAttribute("opacity", 1);
+    const rows = []; if (own !== base && own[i]) rows.push([num(own[i][field], 2) + " ms", key, "var(--a)"]); if (base[i]) rows.push([num(base[i][field], 2) + " ms", D.Kontrol, "var(--b)"]);
+    showTip(e.clientX, e.clientY, i + ". saniye", rows);
+  });
+  g.addEventListener("pointerleave", () => { hair.setAttribute("opacity", 0); hideTip(); });
+  return g;
+}
+function drawLines() {
+  const key = $("pick").value, base = curve(D.Kontrol), own = key === D.Kontrol ? base : curve(key), l = $("lineLegend"); l.replaceChildren();
+  for (const s of own === base ? [[D.Kontrol, "var(--b)"]] : [[key, "var(--a)"], [D.Kontrol, "var(--b)"]]) { const x = el("span"); x.append(el("i", { style: "background:" + s[1] }), document.createTextNode(s[0])); l.append(x); }
+  $("lines").replaceChildren(lines("PC gecikmesi (ms)", 1, own, base, key), lines("En uzun kare (ms)", 0, own, base, key));
+}
+
+const columns = [["Seçenek", r => r.Key], ["Sonuç", r => r.Verdict || "–"], ["Oturum", r => r.Sessions],
+  ["Gecikme ms", r => num(r.Latency, 3)], ["Fark", r => r === control ? "–" : pct(r.LatencyDiff)], ["Gecikme p99", r => num(r.LatencyP99, 2)],
+  ["Kareden kareye ms", r => num(r.Step, 3)], ["Fark", r => r === control ? "–" : pct(r.StepDiff)], ["Kareden kareye p99", r => num(r.StepP99, 2)],
+  ["4 ms üstü kare", r => num(r.Over4, 1)], ["En uzun kare ms", r => num(r.Longest, 1)],
+  ["DPC ms/s", r => num(r.DpcBusy, 2)], ["DPC p99 µs", r => num(r.DpcP99, 1)], ["DPC en uzun µs", r => num(r.DpcMax, 0)], ["ISR ms/s", r => num(r.IsrBusy, 2)], ["ISR p99 µs", r => num(r.IsrP99, 1)], ["ISR en uzun µs", r => num(r.IsrMax, 0)],
+  ["FPS", r => num(r.Fps, 0)], ["%1 low", r => num(r.Low1, 0)], ["%0,1 low", r => num(r.Low01, 0)],
+  ["GPU MHz", r => num(r.Core, 0)], ["GPU W", r => num(r.Watt, 0)], ["GPU °C", r => num(r.Temperature, 0)]];
+function draw() {
+  const rows = D.Satirlar.filter(r => r === control || !group || r.Group === group);
+  $("charts").replaceChildren(
+    bars("PC gecikmesi", "Kısa olan iyidir.", [["Latency", "Ortalama PC gecikmesi (ms)", "var(--a)", 2], ["LatencyP99", "PC gecikmesi p99 (ms)", "var(--b)", 2]], rows, false, "Latency"),
+    bars("Kareden kareye fark", "Art arda gelen iki kare süresinin farkı. Kısa olan daha akıcıdır.", [["Step", "Ortalama fark (ms)", "var(--a)", 3], ["StepP99", "Fark p99 (ms)", "var(--b)", 2]], rows, false, "Step"),
+    bars("DPC ve ISR süresi", "Haritanın aynı 40 saniyesinde, bir saniyeye düşen toplam süre.", [["DpcBusy", "DPC (ms/s)", "var(--a)", 2], ["IsrBusy", "ISR (ms/s)", "var(--b)", 2]], rows),
+    bars("FPS", "", [["Fps", "Ortalama FPS", "var(--a)", 0], ["Low1", "%1 low FPS", "var(--b)", 0], ["Low01", "%0,1 low FPS", "var(--c)", 0]], rows, true));
+  const old = $("pick").value; $("pick").replaceChildren(...rows.map(r => el("option", { value: r.Key }, r.Key)));
+  const first = rows.filter(r => r !== control).sort((p, q) => p.Latency - q.Latency)[0]; $("pick").value = rows.some(r => r.Key === old) && old !== D.Kontrol ? old : (first || control).Key; drawLines();
+  const head = el("tr"); for (const c of columns) head.append(el("th", {}, c[0]));
+  $("table").replaceChildren(head, ...rows.slice().sort((p, q) => p.Latency - q.Latency).map(r => { const t = el("tr", r === control ? { class: "control" } : {}); for (const c of columns) t.append(el("td", {}, c[1](r))); return t; }));
+  for (const b of $("filters").children) b.setAttribute("aria-pressed", b.dataset.group === group);
+}
+
+$("sub").textContent = D.Tarih + " · " + D.Olcumler.length + " oturum, oturum başına 2 × 100 saniye kayıt";
+const others = D.Satirlar.filter(r => r !== control), count = v => others.filter(r => r.Verdict === v).length, twice = others.filter(r => r.Verdict === "daha iyi" && r.Sessions > 1);
+if (D.Degisim) {
+  const r = others[0], fields = [["PC gecikmesi (ms)", "Latency", 3], ["PC gecikmesi p99 (ms)", "LatencyP99", 2], ["Kareden kareye fark (ms)", "Step", 3], ["Kareden kareye fark p99 (ms)", "StepP99", 2], ["Kare süresi p99 (ms)", "FrameP99", 2], ["En uzun kare (ms)", "Longest", 1], ["4 ms üstü kare", "Over4", 1], ["5 ms üstü kare", "Over5", 1], ["FPS", "Fps", 0], ["%1 low FPS", "Low1", 0], ["%0,1 low FPS", "Low01", 0], ["İşlemci süresi (ms)", "CpuMs", 3], ["Ekran kartı süresi (ms)", "GpuMs", 3], ["DPC (ms/s)", "DpcBusy", 2], ["DPC p99 (µs)", "DpcP99", 1], ["ISR (ms/s)", "IsrBusy", 2], ["ISR p99 (µs)", "IsrP99", 1], ["Ekran kartı çekirdeği (MHz)", "Core", 0], ["Ekran kartı belleği (MHz)", "Memory", 0], ["Ekran kartı gücü (W)", "Watt", 0], ["Ekran kartı sıcaklığı (°C)", "Temperature", 0]];
+  $("result").append(el("h2", {}, r ? "Sonra, önceye göre: " + r.Verdict : "Yalnızca önceki durum ölçüldü"));
+  if (r) {
+    $("result").append(el("p", { class: "muted" }, "PC gecikmesi " + pct(r.LatencyDiff) + ", kareden kareye fark " + pct(r.StepDiff) + ". Sayılan en küçük fark: gecikmede %" + num(r.LatencyLimit, 1) + ", kareden kareye farkta %" + num(r.StepLimit, 1) + "."));
+    const line = (tag, cells) => { const t = el("tr"); for (const c of cells) t.append(el(tag, {}, c)); return t; };
+    $("compareCard").hidden = false; $("allCard").hidden = true; $("pick").hidden = true;
+    const c = $("compare"); c.className = "numbers"; c.append(line("th", ["Değer", "Önce", "Sonra", "Fark"]), ...fields.map(f => line("td", [f[0], num(control[f[1]], f[2]), num(r[f[1]], f[2]), control[f[1]] && r[f[1]] !== null ? pct(100 * (r[f[1]] / control[f[1]] - 1)) : "–"])));
+    $("changedCard").hidden = false; $("changedNote").textContent = (D.Degisen.length ? "" : "Okunabilen ayarlarda değişiklik bulunamadı. ") + (D.BiosOkundu ? "" : "BIOS ayarları okunamadı.");
+    if (D.Degisen.length) $("changed").append(line("th", ["Ayar", "Önce", "Sonra", "Yer"]), ...D.Degisen.map(d => line("td", [d.Name, d.Before, d.After, d.Menu])));
+  }
+} else {
+$("result").append(el("h2", {}, twice.length ? "Mevcut ayarlardan iki ölçümde de iyi çıkan: " + twice.map(r => r.Key).join(", ") : "Mevcut ayarlardan iki ölçümde de iyi çıkan seçenek yok"));
+$("result").append(el("p", { class: "muted" }, others.length + " seçenek: " + ["daha iyi", "fark yok", "daha kötü", "karışık"].filter(count).map(v => count(v) + " " + v).join(", ") + ". Karar PC gecikmesine ve kareden kareye farka göre verilir. Sayılan en küçük fark: gecikmede %" + num(Math.min(...others.map(r => r.LatencyLimit)), 1) + ", kareden kareye farkta %" + num(Math.min(...others.map(r => r.StepLimit)), 1) + "."));
+}
+const groups = Object.keys(D.Gruplar).filter(g => others.some(r => r.Group === g));
+for (const g of groups.length > 1 ? ["", ...groups] : []) { const b = el("button", { type: "button", "data-group": g }, g ? D.Gruplar[g] : "Hepsi"); b.addEventListener("click", () => { group = g; draw(); }); $("filters").append(b); }
+$("pick").addEventListener("change", drawLines);
+draw();
+if (D.Atlanan.length) { $("skipped").hidden = false; for (const a of D.Atlanan) $("skipped").querySelector("ul").append(el("li", {}, a.Key + ": " + a.Reason)); }
+for (const l of D.Bilgisayar) $("pc").append(el("li", {}, (D.Degisim ? "Önce · " : "") + l));
+for (const l of D.BilgisayarSonra || []) $("pc").append(el("li", {}, "Sonra · " + l));
+if (D.Bios.length) { $("biosCard").hidden = false; if (D.Degisim) $("biosCard").querySelector("summary").textContent = "BIOS ayarları (önce)"; const h = el("tr"); for (const t of ["Ayar", "Değer", "Menü"]) h.append(el("th", {}, t)); $("bios").append(h); for (const b of D.Bios) { const t = el("tr"); t.append(el("td", {}, b.Name), el("td", {}, b.Value), el("td", {}, b.Menu)); $("bios").append(t); } }
+</script>
+</body>
+</html>

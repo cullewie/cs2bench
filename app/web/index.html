@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>CS2 Latency Test by cullewie</title>
+<style>
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+:root { --acc: #78c6f0; --tx: #ECEEF0; --mut: #9AA0A6; --dim: #7C838A; --line: rgba(255,255,255,.08); --ok: #4caf7a; --warn: #f0a64a; --bad: #e5534b; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #09090a; color: var(--tx); font: 13.5px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif; user-select: none; cursor: default; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+#bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#win { position: relative; height: 100%; display: flex; flex-direction: column; }
+#bar { height: 46px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 18px; font-size: 14px; font-weight: 600; }
+#bar svg { width: 18px; height: 18px; }
+#bar .grow { flex: 1; }
+#bar small { font-size: 12px; font-weight: 500; color: var(--mut); }
+#bar button { width: 48px; height: 34px; border-radius: 8px; color: #C9CDD1; font-size: 14px; }
+#bar button:hover { background: rgba(255,255,255,.07); }
+#x:hover { background: #c42b1c !important; color: #fff !important; }
+header { flex: none; display: flex; align-items: center; gap: 16px; padding: 9px 26px 15px; }
+header img { width: 46px; height: 46px; }
+h1 { font-size: 24px; line-height: 1.25; font-weight: 600; letter-spacing: -.2px; }
+#sub { color: var(--mut); }
+main { flex: 1; min-height: 0; padding: 0 26px; display: flex; flex-direction: column; gap: 7px; }
+.card { background: linear-gradient(180deg, rgba(255,255,255,.043), rgba(255,255,255,.02)); border: 1px solid var(--line); border-radius: 14px; }
+.row { height: 56px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; }
+.row.on { border-color: rgba(120,198,240,.42); background: linear-gradient(180deg, rgba(120,198,240,.10), rgba(120,198,240,.045)); }
+.num { width: 26px; height: 26px; flex: none; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12.5px; font-weight: 600; color: var(--mut); }
+.row.on .num { background: var(--acc); border-color: var(--acc); color: #0c1318; }
+.name { font-size: 14px; font-weight: 600; }
+.desc { font-size: 12px; color: var(--dim); }
+.st { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--mut); font-size: 13px; }
+.st i { width: 7px; height: 7px; border-radius: 50%; background: #4a5056; }
+.st.ok i { background: var(--ok); } .st.warn i { background: var(--warn); } .st.run i { background: var(--acc); box-shadow: 0 0 8px var(--acc); }
+.st.ok { color: var(--tx); } .st.run { color: var(--acc); } .st.warn { color: #f3bd78; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#res { padding: 6px 16px 8px; }
+th { font-size: 12px; font-weight: 500; color: var(--dim); text-align: right; padding: 4px 0; }
+td { text-align: right; padding: 3.5px 0; border-top: 1px solid rgba(255,255,255,.05); }
+th:first-child, td:first-child { text-align: left; }
+td:first-child { color: var(--mut); } td:last-child { width: 84px; font-weight: 600; }
+footer { flex: none; margin: 14px 26px 22px; min-height: 61px; display: flex; align-items: center; gap: 10px; padding: 11px 12px 11px 16px; }
+#say { flex: 1; min-width: 0; }
+#say b { display: block; font-weight: 600; } #say span { display: block; font-size: 12px; color: var(--mut); }
+#say b.bad { color: #f08b85; }
+.pill { position: relative; height: 36px; border-radius: 18px; flex: none; }
+.pill button { height: 100%; min-width: 92px; padding: 0 18px; border-radius: 18px; background: rgba(255,255,255,.06); font-size: 13px; white-space: nowrap; transition: background .2s; }
+.pill button:hover { background: rgba(255,255,255,.1); } .pill:active { transform: translateY(1px); }
+.pill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none; animation: spin 4.8s linear infinite;
+  background: conic-gradient(from var(--a), rgb(97,180,214) 0deg, rgb(190,222,236) 40deg, rgb(39,130,163) 110deg, rgb(153,200,218) 180deg, rgb(30,100,126) 250deg, rgb(176,212,228) 310deg, rgb(97,180,214) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pill.quiet::after { background: var(--line); animation: none; }
+#len { display: flex; margin-left: auto; padding: 3px; border-radius: 18px; border: 1px solid var(--line); }
+#len button { height: 28px; padding: 0 13px; border-radius: 14px; font-size: 12.5px; color: var(--mut); }
+#len button.on { background: rgba(120,198,240,.16); color: var(--tx); }
+button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+@keyframes spin { to { --a: 360deg; } }
+</style></head>
+<body>
+<canvas id="bg"></canvas>
+<div id="win">
+  <div id="bar"><svg viewBox="0 0 96 96"><rect width="96" height="96" rx="24" fill="#85c1d8"/><g transform="translate(48 52.328) scale(1.0035) translate(-47 -49.94)"><g transform="translate(48 50) scale(.8) translate(-46 -53)"><path d="M8 16 L78.9 16 L22.4 42.6 Z" fill="#141414"/><path d="M81.5 28 L48 90 L28.1 53.2 Z" fill="#141414"/><path d="M28 28 L68 28 L48 63 Z" fill="#85c1d8"/></g></g></svg><span>CS2 Latency Test <small>by cullewie</small></span><span class="grow"></span><button id="min" aria-label="Küçült">—</button><button id="x" aria-label="Kapat">✕</button></div>
+  <header><img src="mark.png" alt=""><div><h1 id="h"></h1><div id="sub"></div></div><div id="len"></div></header>
+  <main id="main"></main>
+  <footer class="card" id="foot"><div id="say"></div></footer>
+</div>
+<script>
+const wv = window.chrome && window.chrome.webview, $ = id => document.getElementById(id);
+const post = m => wv && wv.postMessage(m);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+let S = null, sessions = 2, ask = false, fin = null, cleaning = false, failed = null;
+
+function row(n, name, desc, on, kind, status) {
+  const r = el('div', 'card row' + (on ? ' on' : '')), t = el('div'), s = el('div', 'st ' + kind);
+  t.append(el('div', 'name', name), el('div', 'desc', desc)); s.append(el('i'), el('span', '', status));
+  r.append(el('div', 'num', n), t, s); return r;
+}
+function half(n, name, desc, done, text, active) {
+  const all = S.sessions, measuring = S.phase === 'olcum' && active;
+  const status = measuring ? `Ölçülüyor ${done + 1}/${all}` : done >= all ? text : done ? `${done}/${all} ölçüldü` : 'Ölçülmedi';
+  return row(n, name, desc, active, measuring ? 'run' : done >= all ? 'ok' : done ? 'warn' : '', status);
+}
+function pill(text, act, quiet) {
+  const p = el('div', 'pill' + (quiet ? ' quiet' : '')), b = el('button', '', text); b.onclick = act; p.append(b); $('foot').append(p);
+}
+const answer = a => () => post({ cmd: 'answer', answer: a });
+
+function draw() {
+  const p = S.phase, half1 = S.before < S.sessions, waiting = p === 'bekle', done = p === 'bitti' && S.rows.length;
+  const busy = p === 'hazirlik' || p === 'olcum', perHalf = 10 * (p === 'bos' ? sessions : S.sessions);
+  const [h, sub] = {
+    bos: ['Ayar karşılaştırma', 'CS2’yi ölçer, sen ayarı değiştirirsin, yeniden ölçer.'],
+    hazirlik: ['Hazırlanıyor', ''],
+    olcum: ['CS2 ölçülüyor', 'Fareye ve klavyeye dokunma.'],
+    bekle: ['Şimdi ayarı değiştir', 'Bilgisayarı yeniden başlatırsan pencere oturum açılınca gelir.'],
+    yarim: ['Test yarım kaldı', 'Biten ölçümler duruyor.'],
+    bitti: done ? ['Sonuç: ' + S.verdict, S.limits] : ['Test bitti', 'Yalnızca önceki durum ölçüldü.'],
+  }[p];
+  $('h').textContent = h; $('sub').textContent = sub;
+
+  $('len').replaceChildren(); $('len').hidden = p !== 'bos'; $('len').style.display = p === 'bos' ? '' : 'none';
+  if (p === 'bos') for (const n of [1, 2]) { const b = el('button', n === sessions ? 'on' : '', n * 20 + ' dk'); b.onclick = () => { sessions = n; draw(); }; $('len').append(b); }
+
+  const m = $('main'); m.replaceChildren();
+  if (done) {
+    const c = el('div', 'card'), t = el('table'), tr = el('tr'); c.id = 'res';
+    for (const x of ['', 'Önce', 'Sonra', 'Fark']) tr.append(el('th', '', x));
+    t.append(tr);
+    for (const r of S.rows) { const q = el('tr'); for (const k of ['Name', 'Before', 'After', 'Diff']) q.append(el('td', '', r[k])); t.append(q); }
+    c.append(t); m.append(c);
+  } else {
+    const change = S.changed ? S.changed + ' ayar değişti' : S.after || (busy && !half1 && p === 'olcum') ? 'Değişiklik bulunamadı' : waiting ? 'Seni bekliyor' : 'Sırada değil';
+    m.append(half(1, 'Önce', 'Şu anki ayarlarla, ' + perHalf + ' dakika', S.before, S.beforeText, half1 && (p === 'olcum' || p === 'yarim')),
+      row(2, 'Ayar değişikliği', 'Sen yaparsın', waiting, S.changed ? 'ok' : waiting ? 'warn' : '', change),
+      half(3, 'Sonra', 'Yeni ayarlarla, ' + perHalf + ' dakika', S.after, S.afterText, !half1 && (p === 'olcum' || p === 'yarim')));
+  }
+
+  $('foot').replaceChildren($('say')); const say = $('say'); say.replaceChildren();
+  const tell = (big, small, bad) => { say.append(el('b', bad ? 'bad' : '', big)); if (small) say.append(el('span', '', small)); };
+  if (cleaning) { tell('Siliniyor', 'CapFrameX ve test dosyaları. Bitince pencere kapanır.'); return; }
+  if (failed) { tell('Silinemedi: ' + failed.join(', '), '', true); pill('Kapat', () => post({ cmd: 'close' })); return; }
+  if (ask && p === 'bitti') {
+    tell(S.old + ' eski kayıt da silinsin mi?', 'CapFrameX kayıtları geri gelmez.');
+    pill('Vazgeç', () => { ask = false; draw(); }, true); pill('Kalsın', () => post({ cmd: 'clean', keep: true }), true); pill('Sil', () => post({ cmd: 'clean', keep: false }));
+    return;
+  }
+  if (ask && busy) {
+    tell('Ölçüm durdurulsun mu?', 'Yarım kalan oturum baştan ölçülür.');
+    pill('Sürdür', () => { ask = false; draw(); }, true); pill('Durdur', () => { ask = false; post({ cmd: 'stop' }); });
+    return;
+  }
+  ask = false;
+  if (p === 'bos') {
+    tell(S.problem || 'CS2 kendiliğinden açılıp kapanır', S.problem ? '' : 'Sayılan en küçük fark: PC gecikmesinde ' + (sessions === 1 ? '%1,4' : '%1,0'), S.problem);
+    pill('Başla', () => post({ cmd: 'start', sessions }));
+  } else if (busy) {
+    tell(p === 'olcum' ? 'Yaklaşık ' + S.minutes + ' dakika kaldı' : /^(CapFrameX|\.NET)/.test(S.line) ? S.line : 'Bilgisayarın durumu okunuyor', p === 'olcum' && S.problem ? 'Yeniden deneniyor: ' + S.problem : /^(kayıt|Windows)/.test(S.line) ? S.line : '');
+    if (p === 'olcum') pill('Durdur', () => { ask = true; draw(); }, true);
+  } else if (waiting) {
+    if (S.noChange) tell('Değişiklik bulunamadı', 'Okunabilen ayarlar ilk ölçümle aynı.'); else tell(S.problem || 'Ayarı değiştirince yeniden ölç', '', S.problem);
+    pill('Bitir', answer('B'), true); pill(S.noChange ? 'Yine de ölç' : 'Yeniden ölç', answer(S.noChange ? 'EE' : 'E'));
+  } else if (p === 'yarim') {
+    tell(S.problem || 'Yaklaşık ' + S.minutes + ' dakika kaldı', '', S.problem);
+    pill('Bitir', answer('B'), true); pill('Devam et', answer('D'));
+  } else {
+    tell('Rapor masaüstünde', 'Pencereyi kapatınca CapFrameX ve test dosyaları silinir.');
+    pill('Yeni test', () => { S = { ...S, phase: 'bos', before: 0, after: 0, changed: 0, problem: '', rows: [] }; draw(); }, true); pill('Raporu aç', () => post({ cmd: 'report', zip: S.zip }));
+  }
+}
+
+$('min').onclick = () => post({ cmd: 'min' }); $('x').onclick = () => post({ cmd: 'close' });
+$('bar').onmousedown = e => { if (e.button === 0 && !e.target.closest('button')) post({ cmd: 'drag' }); };
+if (wv) wv.addEventListener('message', e => {
+  const m = e.data;
+  if (m.type === 'ask' && S) {
+    if (fin && S.phase !== 'hazirlik' && S.phase !== 'olcum') { S = fin; if (!S.old) { post({ cmd: 'clean', keep: false }); return; } }
+    ask = true; draw();
+  }
+  else if (m.type === 'cleaning') { cleaning = true; draw(); }
+  else if (m.type === 'failed') { cleaning = false; failed = m.list; draw(); }
+  else if (m.type === 'screen') { m.data.rows = m.data.rows || []; const next = JSON.stringify(m.data); if (next !== JSON.stringify(S)) { S = m.data; if (S.phase === 'bitti') fin = S; else if (S.phase === 'olcum' || S.phase === 'bekle') fin = null; draw(); } }
+});
+
+// background "Buz tozu" of cullewie's apps: grain, dust and small shards at three depths
+const cv = $('bg'), R = Math.random, dust = [], grain = el('canvas'); grain.width = grain.height = 128;
+{ const g = grain.getContext('2d'), im = g.createImageData(128, 128); for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = R() * 255; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
+for (let i = 0; i < 90; i++) {
+  const z = R() < .62 ? 0 : R() < .7 ? 1 : 2;
+  dust.push({ x: R(), y: R(), shard: z > 0 && R() < .28, s: [.5, 1.1, 1.9][z] * (.6 + R() * .8), a: [.16, .28, .42][z] * (.6 + R() * .6), vx: (R() - .5) * .004 * (z + 1), vy: -(.002 + R() * .004) * (z + 1), tw: R() * 6.28, rot: R() * 6.28, vr: (R() - .5) * .6,
+    pts: Array.from({ length: 3 + (R() < .5 ? 1 : 0) }, (_, k) => { const g = k / 3.4 * 6.28 + R() * .8; return [Math.cos(g) * (.6 + R() * .6), Math.sin(g) * (.6 + R() * .6)]; }) });
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  const d = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+  if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const c = cv.getContext('2d'), t = now / 1000; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
+  const lg = c.createRadialGradient(w * .5, -h * .25, 0, w * .5, -h * .25, h * 1.1); lg.addColorStop(0, 'rgba(124,200,240,.055)'); lg.addColorStop(1, 'rgba(124,200,240,0)'); c.fillStyle = lg; c.fillRect(0, 0, w, h);
+  for (const p of dust) {
+    const x = ((p.x + p.vx * t) % 1 + 1) % 1 * w, y = ((p.y + p.vy * t) % 1 + 1) % 1 * h, al = p.a * (.75 + .25 * Math.sin(t * 1.3 + p.tw));
+    if (p.shard) {
+      const s = p.s * 2.4; c.save(); c.translate(x, y); c.rotate(p.rot + t * p.vr); c.beginPath(); p.pts.forEach(([a, b], k) => k ? c.lineTo(a * s, b * s) : c.moveTo(a * s, b * s)); c.closePath();
+      c.fillStyle = `rgba(200,225,238,${al * .55})`; c.fill(); c.strokeStyle = `rgba(235,246,252,${al})`; c.lineWidth = .6; c.stroke(); c.restore();
+    } else { c.fillStyle = `rgba(214,232,242,${al})`; c.beginPath(); c.arc(x, y, p.s, 0, 6.28); c.fill(); }
+  }
+  c.globalAlpha = .045; c.globalCompositeOperation = 'overlay';
+  for (let y = -(R() * 128) | 0; y < h; y += 128) for (let x = -(R() * 128) | 0; x < w; x += 128) c.drawImage(grain, x, y);
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+}
+requestAnimationFrame(frame);
+S = { phase: 'hazirlik', line: '', problem: '', sessions: 2, before: 0, after: 0, beforeText: '', afterText: '', changed: 0, minutes: 0, rows: [], zip: '' }; draw();
+post({ cmd: 'hello' });
+</script>
+</body></html>

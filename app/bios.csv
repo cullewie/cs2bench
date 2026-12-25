@@ -1,0 +1,76 @@
+Variable;Offset;Size;Name;Menu;Values
+OCMR;0000;1;Ai Overclock Tuner;Ai Tweaker;0=Auto,1=Manual
+OCMR;0001;4;BCLK Frequency;Ai Tweaker;1000000=100 MHz
+OCMR;0414;1;Core Performance Boost;Ai Tweaker;0=Auto,1=Enabled,2=Disabled
+OCMR;0415;1;CPU Core Ratio;Ai Tweaker;0=Auto,1=CPU Core Ratio,3=AI Optimized
+OCMR;041A;4;CPU Core Ratio değeri;Ai Tweaker;
+OCMR;041E;4;CCX0 Ratio;Ai Tweaker;
+OCMR;0417;1;Turbo Game Mode;Ai Tweaker;0=Disabled,1=Enabled
+OCMR;0418;1;Gaming Adaptive CCD Parker;Ai Tweaker;0=Disabled,1=Enabled
+OCMR;0419;1;AI Cache Boost;Ai Tweaker;255=Auto,0=Disabled,1=Enabled
+OCMR;046B;1;cTDP to 105W;Ai Tweaker;0=Disabled,1=Enabled
+OCMR;0859;1;Performance Bias;Ai Tweaker;0=Auto,1=None
+OCMR;08F7;1;Core tunings Configuration for gaming;Ai Tweaker;255=Auto,0=Legacy,1=Level 1,2=Level 2
+OCMR;0466;1;Clock Spread Spectrum;Ai Tweaker > Tweaker's Paradise;0=Auto,1=Enabled,2=Disabled
+OCMR;046C;1;Precision Boost Overdrive;Ai Tweaker > Precision Boost Overdrive;255=Auto,0=Disabled,1=Enabled,2=Manual,3=Enhancement,4=AMD ECO Mode
+OCMR;046D;1;Thermal Limit;Ai Tweaker > Precision Boost Overdrive;1=Level 1 (90 C),2=Level 2 (80 C),3=Level 3 (70 C)
+OCMR;046E;1;AMD ECO Mode;Ai Tweaker > Precision Boost Overdrive;0=Auto,1=cTDP 65W,2=cTDP 105W,3=cTDP 170W,4=cTDP 35W
+OCMR;0470;4;PPT Limit;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0474;4;TDC Limit;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0478;4;EDC Limit;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0467;1;Medium Load Boostit;Ai Tweaker > Precision Boost Overdrive;255=Auto,0=Disabled,1=Enabled
+OCMR;048A;1;CPU Boost Clock Override;Ai Tweaker > Precision Boost Overdrive;255=Auto,0=Disabled,1=Enabled (Positive),2=Enabled (Negative)
+OCMR;048B;2;Max CPU Boost Clock Override(+);Ai Tweaker > Precision Boost Overdrive;
+OCMR;048D;2;Max CPU Boost Clock Override(-);Ai Tweaker > Precision Boost Overdrive;
+OCMR;048F;1;Per-Core Boost Clock Limit;Ai Tweaker > Precision Boost Overdrive;0=Auto,1=Disabled,2=Enabled
+OCMR;0490;2;Per-Core Boost Clock Limit Core 0;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0492;2;Per-Core Boost Clock Limit Core 1;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0494;2;Per-Core Boost Clock Limit Core 2;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0496;2;Per-Core Boost Clock Limit Core 3;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0498;2;Per-Core Boost Clock Limit Core 4;Ai Tweaker > Precision Boost Overdrive;
+OCMR;049A;2;Per-Core Boost Clock Limit Core 5;Ai Tweaker > Precision Boost Overdrive;
+OCMR;049C;2;Per-Core Boost Clock Limit Core 6;Ai Tweaker > Precision Boost Overdrive;
+OCMR;049E;2;Per-Core Boost Clock Limit Core 7;Ai Tweaker > Precision Boost Overdrive;
+OCMR;04D2;1;Platform Thermal Throttle Limit;Ai Tweaker > Precision Boost Overdrive;0=Auto,1=Manual
+OCMR;04D3;1;Platform Thermal Throttle Limit değeri;Ai Tweaker > Precision Boost Overdrive;
+OCMR;051C;1;Dynamic OC Switcher;Ai Tweaker;255=Auto,0=Disabled,1=Enabled
+OCMR;06BC;1;Curve Optimizer;Ai Tweaker > Precision Boost Overdrive;0=Auto,1=All Cores,2=Per Core,3=Per CCD
+AOD;002C;4;Manual CPU Overclocking CPU Frequency;Advanced > AMD Overclocking;
+AOD;0030;2;Manual CPU Overclocking CPU Voltage;Advanced > AMD Overclocking;
+AOD;0032;1;SMT Control;Advanced > AMD Overclocking;1=Auto,0=Disabled
+AOD;0033;1;Down Core Mode;Advanced > AMD Overclocking;0=Disable,1=Enable
+AOD;009A;1;Precision Boost Overdrive;Advanced > AMD Overclocking > Precision Boost Overdrive;255=Auto,0=Disable,1=Enabled,2=Advanced
+AOD;009B;1;PBO Limits;Advanced > AMD Overclocking > Precision Boost Overdrive;255=Auto,0=Disable,1=Motherboard,2=Manual
+AOD;009C;4;PPT Limit mW;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00A0;4;TDC Limit mA;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00A4;4;EDC Limit mA;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00A8;1;Scalar Ctrl;Advanced > AMD Overclocking > Precision Boost Overdrive;255=Auto,1=Manual
+AOD;00A9;4;Scalar;Advanced > AMD Overclocking > Precision Boost Overdrive;100=1X
+AOD;00AD;1;CPU Boost Clock Override;Advanced > AMD Overclocking > Precision Boost Overdrive;0=Disabled,1=Enabled (Positive),2=Enabled (Negative)
+AOD;00AE;1;Max CPU Boost Clock Override(+);Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00AF;2;Max CPU Boost Clock Override(-);Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00B1;1;Platform Thermal Throttle Ctrl;Advanced > AMD Overclocking > Precision Boost Overdrive;0=Auto,1=Manual
+AOD;00B2;1;Platform Thermal Throttle Limit;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00B6;1;Curve Optimizer;Advanced > AMD Overclocking > Precision Boost Overdrive;0=Disable,1=All Cores,2=Per Core,3=Per CCD
+AOD;00B7;1;All Core Curve Optimizer Sign;Advanced > AMD Overclocking > Precision Boost Overdrive;0=Positive,1=Negative
+AOD;00B8;2;All Core Curve Optimizer Magnitude;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;01A8;1;Prochot VRM Throttling;Advanced > AMD Overclocking;255=Auto,0=Enable,1=Disable
+AOD;01AA;1;Peak Current Control;Advanced > AMD Overclocking;255=Auto,0=Enable,1=Disable
+CBS;0028;1;Core Performance Boost;Advanced > AMD CBS;0=Disabled,1=Auto
+CBS;0029;1;Global C-state Control;Advanced > AMD CBS;0=Disabled,1=Enabled,3=Auto
+CBS;0035;1;SMT Control;Advanced > AMD CBS;0=Disable,1=Auto
+CBS;02DE;1;Power Supply Idle Control;Advanced > AMD CBS > CPU Common Options;1=Low Current Idle,0=Typical Current Idle,255=Auto
+CBS;002E;1;ACPI _CST C1 Declaration;Advanced > AMD CBS > CPU Common Options;0=Disabled,1=Enabled,3=Auto
+CBS;0374;1;MONITOR and MWAIT disable;Advanced > AMD CBS > CPU Common Options;255=Auto,0=Disabled,1=Enabled
+CBS;02D9;1;CPPC Dynamic Preferred Cores;Advanced > AMD CBS > SMU Common Options;0=Frequency,1=Cache,2=Driver,255=Auto
+CBS;0064;1;TDP Control;Advanced > AMD CBS > SMU Common Options;0=Auto,1=Manual
+CBS;0065;4;TDP;Advanced > AMD CBS > SMU Common Options;
+CBS;02D8;1;ECO Mode;Advanced > AMD CBS > SMU Common Options;0=Disable,1=Enable,2=Enable - 105W
+CBS;0069;1;PPT Control;Advanced > AMD CBS > SMU Common Options;0=Auto,1=Manual
+CBS;01BD;4;PPT;Advanced > AMD CBS > SMU Common Options;
+CBS;006A;1;Thermal Control;Advanced > AMD CBS > SMU Common Options;0=Auto,1=Manual
+CBS;006B;4;TjMax;Advanced > AMD CBS > SMU Common Options;
+CBS;006F;1;TDC Control;Advanced > AMD CBS > SMU Common Options;0=Auto,1=Manual
+CBS;0070;1;EDC Control;Advanced > AMD CBS > SMU Common Options;0=Auto,1=Manual
+CBS;0075;1;PROCHOT Control;Advanced > AMD CBS > SMU Common Options;0=Auto,1=Manual
+SETUP;008A;1;Easy OverClocking;Tool;0=Normal,1=PBO Enhancement,2=Extreme Tuning,3=Customized

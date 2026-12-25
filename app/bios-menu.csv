@@ -1,0 +1,242 @@
+Variable;Offset;Size;Name;Menu;Values
+OCMR;0000;1;Ai Overclock Tuner;Ai Tweaker;0=Auto,1=Manual,5=DOCP I,6=DOCP II,11=DOCP Tweaked,7=EXPO I,8=EXPO II,12=EXPO Tweaked,13=EXPO on the fly,10=ROG Certified,9=AEMP
+OCMR;0001;4;BCLK Frequency;Ai Tweaker;1000000=100 MHz
+OCMR;0286;1;Memory VDD Voltage;Ai Tweaker > DIMM Fit Pro;0=Disabled,1=Enabled
+OCMR;0299;1;Memory VDDQ Voltage;Ai Tweaker > DIMM Fit Pro;0=Disabled,1=Enabled
+OCMR;0414;1;Core Performance Boost;Ai Tweaker;0=Auto,1=Enabled,2=Disabled
+OCMR;0415;1;CPU Core Ratio;Ai Tweaker;0=Auto,1=CPU Core Ratio,3=AI Optimized
+OCMR;0417;1;Turbo Game Mode;Ai Tweaker;0=Disabled,1=Enabled
+OCMR;0418;1;Gaming Adaptive CCD Parker;Ai Tweaker;0=Disabled,1=Enabled
+OCMR;0419;1;AI Cache Boost;Ai Tweaker;255=Auto,0=Disabled,1=Enabled
+OCMR;041A;4;CPU Core Ratio değeri;Ai Tweaker;
+OCMR;041E;4;CCX0 Ratio;Ai Tweaker;
+OCMR;0466;1;Clock Spread Spectrum;Ai Tweaker > Tweaker's Paradise;0=Auto,1=Enabled,2=Disabled
+OCMR;0467;4;Medium Load Boostit;Ai Tweaker > Precision Boost Overdrive;255=Auto,0=Disabled,1=Enabled
+OCMR;046B;1;cTDP to 105W;Ai Tweaker;0=Disabled,1=Enabled
+OCMR;046C;1;Precision Boost Overdrive;Ai Tweaker > Precision Boost Overdrive;255=Auto,0=Disabled,1=Enabled,3=Enhancement,2=Manual,4=AMD ECO Mode
+OCMR;046D;1;Thermal Limit;Ai Tweaker > Precision Boost Overdrive;1=Level 1 (90°C),2=Level 2 (80°C),3=Level 3 (70°C)
+OCMR;046E;1;AMD ECO Mode;Ai Tweaker > Precision Boost Overdrive;0=Auto,4=cTDP 35W,1=cTDP 65W,2=cTDP 105W,3=cTDP 170W
+OCMR;0470;4;PPT Limit;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0474;4;TDC Limit;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0478;4;EDC Limit;Ai Tweaker > Precision Boost Overdrive;
+OCMR;048A;1;CPU Boost Clock Override;Ai Tweaker > Precision Boost Overdrive;255=Auto,0=Disabled,1=Enabled (Positive),2=Enabled (Negative)
+OCMR;048B;2;Max CPU Boost Clock Override(+);Ai Tweaker > Precision Boost Overdrive;
+OCMR;048D;2;Max CPU Boost Clock Override(-);Ai Tweaker > Precision Boost Overdrive;
+OCMR;048F;1;Per-Core Boost Clock Limit;Ai Tweaker > Precision Boost Overdrive;0=Auto,1=Disabled,2=Enabled
+OCMR;0490;2;Per-Core Boost Clock Limit Core 0;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0492;2;Per-Core Boost Clock Limit Core 1;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0494;2;Per-Core Boost Clock Limit Core 2;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0496;2;Per-Core Boost Clock Limit Core 3;Ai Tweaker > Precision Boost Overdrive;
+OCMR;0498;2;Per-Core Boost Clock Limit Core 4;Ai Tweaker > Precision Boost Overdrive;
+OCMR;049A;2;Per-Core Boost Clock Limit Core 5;Ai Tweaker > Precision Boost Overdrive;
+OCMR;049C;2;Per-Core Boost Clock Limit Core 6;Ai Tweaker > Precision Boost Overdrive;
+OCMR;049E;2;Per-Core Boost Clock Limit Core 7;Ai Tweaker > Precision Boost Overdrive;
+OCMR;04D2;1;Platform Thermal Throttle Limit;Ai Tweaker > Precision Boost Overdrive;1=Manual,0=Auto
+OCMR;04D3;1;Platform Thermal Throttle Limit değeri;Ai Tweaker > Precision Boost Overdrive;
+OCMR;051C;1;Dynamic OC Switcher;Ai Tweaker;255=Auto,0=Disabled,1=Enabled
+OCMR;06BC;1;Curve Optimizer;Ai Tweaker > Precision Boost Overdrive;0=Auto,1=All Cores,2=Per Core,3=Per CCD
+OCMR;06BD;1;All Core Curve Optimizer Sign;Ai Tweaker > Curve Optimizer;0=Positive,1=Negative
+OCMR;06BE;2;All Core Curve Optimizer Magnitude;Ai Tweaker > Curve Optimizer;
+OCMR;080D;1;High DRAM Voltage Mode;Ai Tweaker;0=Auto,1=Disabled,2=Enabled
+OCMR;080E;2;DRAM VDD Voltage;Ai Tweaker;
+OCMR;0810;2;DRAM VDDQ Voltage;Ai Tweaker;
+OCMR;0817;2;Memory VDD Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;0819;2;Memory VDDQ Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;0831;2;PMIC0 Memory VDD Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;0833;2;PMIC1 Memory VDD Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;0835;2;PMIC2 Memory VDD Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;0837;2;PMIC3 Memory VDD Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;0839;2;PMIC0 Memory VDDQ Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;083B;2;PMIC1 Memory VDDQ Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;083D;2;PMIC2 Memory VDDQ Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;083F;2;PMIC3 Memory VDDQ Voltage;Ai Tweaker > Advanced Memory Voltages;
+OCMR;0859;1;Performance Bias;Ai Tweaker;0=Auto,1=None,2=CB R23,3=GB3
+OCMR;085E;4;Memory Frequency;Ai Tweaker;0=Auto,2000=2000 MHz,2400=2400 MHz,3200=3200 MHz,3400=3400 MHz,3600=3600 MHz,3800=3800 MHz,4000=4000 MHz,4200=4200 MHz,4400=4400 MHz,4600=4600 MHz,4800=4800 MHz,5000=5000 MHz,5200=5200 MHz,5400=5400 MHz,5600=5600 MHz,5800=5800 MHz,6000=6000 MHz,6200=6200 MHz,6400=6400 MHz,6600=6600 MHz,6800=6800 MHz,7000=7000 MHz,7200=7200 MHz,7400=7400 MHz,7600=7600 MHz,7800=7800 MHz,8000=8000 MHz,8100=8100 MHz,8200=8200 MHz,8300=8300 MHz,8400=8400 MHz,8500=8500 MHz,8600=8600 MHz,8700=8700 MHz,8800=8800 MHz,8900=8900 MHz,9000=9000 MHz,9100=9100 MHz,9200=9200 MHz,9300=9300 MHz,9400=9400 MHz,9500=9500 MHz,9600=9600 MHz,9700=9700 MHz,9800=9800 MHz,9900=9900 MHz,10000=10000 MHz,10100=10100 MHz,10200=10200 MHz,10300=10300 MHz,10400=10400 MHz,10500=10500 MHz,10600=10600 MHz,10700=10700 MHz,10800=10800 MHz,10900=10900 MHz,11000=11000 MHz,11100=11100 MHz,11200=11200 MHz,11300=11300 MHz,11400=11400 MHz,11500=11500 MHz,11600=11600 MHz,11700=11700 MHz,11800=11800 MHz,11900=11900 MHz,12000=12000 MHz
+OCMR;0862;4;FCLK Frequency;Ai Tweaker;0=Auto,800=800 MHz,933=933 MHz,1067=1067 MHz,1200=1200 MHz,1333=1333 MHz,1367=1367 MHz,1400=1400 MHz,1433=1433 MHz,1467=1467 MHz,1500=1500 MHz,1533=1533 MHz,1567=1567 MHz,1600=1600 MHz,1633=1633 MHz,1667=1667 MHz,1700=1700 MHz,1733=1733 MHz,1767=1767 MHz,1800=1800 MHz,1833=1833 MHz,1867=1867 MHz,1900=1900 MHz,1933=1933 MHz,1967=1967 MHz,2000=2000 MHz,2033=2033 MHz,2067=2067 MHz,2100=2100 MHz,2133=2133 MHz,2167=2167 MHz,2200=2200 MHz,2233=2233 MHz,2267=2267 MHz,2300=2300 MHz,2333=2333 MHz,2367=2367 MHz,2400=2400 MHz,2433=2433 MHz,2467=2467 MHz,2500=2500 MHz,2550=2550 MHz,2600=2600 MHz,2650=2650 MHz,2700=2700 MHz,2750=2750 MHz,2800=2800 MHz,2850=2850 MHz,2900=2900 MHz,2950=2950 MHz,3000=3000 MHz
+OCMR;086A;2;Tcl;Ai Tweaker > DRAM Timing Control;
+OCMR;086C;2;Trcd Wr;Ai Tweaker > DRAM Timing Control;
+OCMR;086E;2;Trcd Rd;Ai Tweaker > DRAM Timing Control;
+OCMR;0870;2;Trp;Ai Tweaker > DRAM Timing Control;
+OCMR;0872;2;Tras;Ai Tweaker > DRAM Timing Control;
+OCMR;0874;2;Trc;Ai Tweaker > DRAM Timing Control;
+OCMR;0876;2;Twr;Ai Tweaker > DRAM Timing Control;
+OCMR;0878;2;Refresh Interval;Ai Tweaker > DRAM Timing Control;
+OCMR;087A;2;Trfc1;Ai Tweaker > DRAM Timing Control;
+OCMR;087C;2;Trfc2;Ai Tweaker > DRAM Timing Control;
+OCMR;087E;2;Trfcsb;Ai Tweaker > DRAM Timing Control;
+OCMR;0880;2;Trtp;Ai Tweaker > DRAM Timing Control;
+OCMR;0882;2;TrrdL;Ai Tweaker > DRAM Timing Control;
+OCMR;0884;2;TrrdS;Ai Tweaker > DRAM Timing Control;
+OCMR;0886;2;Tfaw;Ai Tweaker > DRAM Timing Control;
+OCMR;0888;2;TwtrL;Ai Tweaker > DRAM Timing Control;
+OCMR;088A;2;TwtrS;Ai Tweaker > DRAM Timing Control;
+OCMR;0892;2;TrdrdScl;Ai Tweaker > DRAM Timing Control;
+OCMR;0894;2;TrdrdSc;Ai Tweaker > DRAM Timing Control;
+OCMR;0896;2;TrdrdSd;Ai Tweaker > DRAM Timing Control;
+OCMR;0898;2;Trdrddd;Ai Tweaker > DRAM Timing Control;
+OCMR;089A;2;TwrwrScl;Ai Tweaker > DRAM Timing Control;
+OCMR;089C;2;TwrwrSc;Ai Tweaker > DRAM Timing Control;
+OCMR;089E;2;TwrwrSd;Ai Tweaker > DRAM Timing Control;
+OCMR;08A0;2;TwrwrDd;Ai Tweaker > DRAM Timing Control;
+OCMR;08A2;2;Twrrd;Ai Tweaker > DRAM Timing Control;
+OCMR;08A4;2;Trdwr;Ai Tweaker > DRAM Timing Control;
+OCMR;08C2;1;Power Down Enable;Ai Tweaker > DRAM Timing Control;0=Disabled,1=Enabled,255=Auto
+OCMR;08C3;1;Memory Context Restore;Ai Tweaker > DRAM Timing Control;255=Auto,1=Enabled,0=Disabled
+OCMR;08C4;1;UCLK DIV1 MODE;Ai Tweaker > DRAM Timing Control;255=Auto,1=UCLK=MEMCLK,0=UCLK=MEMCLK/2
+OCMR;08CB;1;Gear Down Mode;Ai Tweaker > DRAM Timing Control;255=Auto,1=Disabled,2=Enabled
+OCMR;08CD;1;Bank Refresh Mode;Ai Tweaker > DRAM Timing Control;255=Auto,0=Normal Mode,1=Fine Granularity Refresh Mode,2=Mixed(REFab/REFsb) Mode
+OCMR;08D7;1;DDR5 Nitro Mode;Ai Tweaker > DRAM Timing Control;255=Auto,1=Enabled,0=Disabled
+OCMR;08D9;1;Nitro RX Data;Ai Tweaker > DRAM Timing Control;255=Auto,1=1,2=2,3=Disabled
+OCMR;08DA;1;Nitro TX Data;Ai Tweaker > DRAM Timing Control;255=Auto,0=0,1=1,2=2,3=3,4=Disabled
+OCMR;08DB;1;Nitro Control Line;Ai Tweaker > DRAM Timing Control;255=Auto,1=1,2=2,3=Disabled
+OCMR;08DC;1;Nitro Rx Burst Length;Ai Tweaker > DRAM Timing Control;255=Auto,0=1x,1=2x,2=4x,3=8x
+OCMR;08DD;1;Nitro Tx Burst Length;Ai Tweaker > DRAM Timing Control;255=Auto,0=1x,1=2x,2=4x,3=8x
+OCMR;08F7;1;Core tunings Configuration for gaming;Ai Tweaker;255=Auto,0=Legacy,1=Level 1,2=Level 2
+OCMR;093A;1;CPU Load-line Calibration;Ai Tweaker > DIGI + VRM;0=Auto,1=Level 1,2=Level 2,3=Level 3,4=Level 4,5=Level 5:Recommended for OC,6=Level 6,7=Level 7,8=Level 8
+OCMR;093E;1;CPU Current Capability;Ai Tweaker > DIGI + VRM;0=Auto,1=100%,2=110%,3=120%,4=130%,5=140%
+AOD;002C;4;Manual CPU Overclocking CPU Frequency;Advanced > AMD Overclocking;
+AOD;0030;2;Manual CPU Overclocking CPU Voltage;Advanced > AMD Overclocking;
+AOD;0032;1;SMT Control;Advanced > AMD Overclocking;1=Auto,0=Disabled
+AOD;0033;1;Down Core Mode;Advanced > AMD Overclocking;1=Enable,0=Disable
+AOD;0040;2;Tcl;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0043;2;Trcd Wr;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0046;2;Trp;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0049;2;Tras;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;004C;2;Trc;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;004F;2;Twr;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0052;2;Trfc1;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0055;2;Trfc2;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0058;2;TrfcSb;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;005B;2;Trtp;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;005E;2;TrrdL;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0061;2;TrrdS;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0064;2;Tfaw;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0067;2;TwtrL;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;006A;2;TwtrS;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;006D;2;TrdrdScL;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;0070;2;TrdrdSc;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;0073;2;TrdrdSd;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;0076;2;TrdrdDd;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;0079;2;TwrwrScL;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;007C;2;TwrwrSc;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;007F;2;TwrwrSd;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;0082;2;TwrwrDd;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;0085;2;Twrrd;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;0088;2;Trdwr;Advanced > AMD Overclocking > DDR Non-SPD Timing;
+AOD;0093;1;Power Down Enable;Advanced > AMD Overclocking > DDR Power Options;0=Disabled,1=Enabled,255=Auto
+AOD;0094;2;Infinity Fabric Frequency and Dividers;Advanced > AMD Overclocking > Infinity Fabric Frequency and Dividers;65535=Auto,100=100 MHz,200=200 MHz,400=400 MHz,500=500 MHz,667=667 MHz,800=800 MHz,933=933 MHz,1067=1067 MHz,1100=1100 MHz,1120=1120 MHz,1143=1143 MHz,1200=1200 MHz,1250=1250 MHz,1257=1257 MHz,1280=1280 MHz,1300=1300 MHz,1320=1320 MHz,1333=1333 MHz,1367=1367 MHz,1371=1371 MHz,1400=1400 MHz,1433=1433 MHz,1440=1440 MHz,1467=1467 MHz,1485=1485 MHz,1500=1500 MHz,1533=1533 MHz,1560=1560 MHz,1567=1567 MHz,1600=1600 MHz,1633=1633 MHz,1650=1650 MHz,1680=1680 MHz,1700=1700 MHz,1733=1733 MHz,1750=1750 MHz,1760=1760 MHz,1767=1767 MHz,1800=1800 MHz,1833=1833 MHz,1867=1867 MHz,1900=1900 MHz,1920=1920 MHz,1933=1933 MHz,1950=1950 MHz,1960=1960 MHz,1967=1967 MHz,2000=2000 MHz,2033=2033 MHz,2067=2067 MHz,2100=2100 MHz,2133=2133 MHz,2167=2167 MHz,2200=2200 MHz,2233=2233 MHz,2267=2267 MHz,2300=2300 MHz,2333=2333 MHz,2367=2367 MHz,2400=2400 MHz,2433=2433 MHz,2467=2467 MHz,2500=2500 MHz,2550=2550 MHz,2600=2600 MHz,2650=2650 MHz,2700=2700 MHz,2750=2750 MHz,2800=2800 MHz,2850=2850 MHz,2900=2900 MHz,2950=2950 MHz,3000=3000 MHz,333=333 MHz,533=533 MHz,1050=1050 MHz,1060=1060 MHz
+AOD;0096;1;UCLK DIV1 MODE;Advanced > AMD Overclocking > Infinity Fabric Frequency and Dividers;255=Auto,1=UCLK=MEMCLK,0=UCLK=MEMCLK/2
+AOD;009A;1;Precision Boost Overdrive;Advanced > AMD Overclocking > Precision Boost Overdrive;255=Auto,0=Disable,1=Enabled,2=Advanced
+AOD;009B;1;PBO Limits;Advanced > AMD Overclocking > Precision Boost Overdrive;255=Auto,0=Disable,1=Motherboard,2=Manual
+AOD;009C;4;PPT Limit mW;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00A0;4;TDC Limit mA;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00A4;4;EDC Limit mA;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00A8;1;Scalar Ctrl;Advanced > AMD Overclocking > Precision Boost Overdrive;255=Auto,1=Manual
+AOD;00A9;4;Scalar;Advanced > AMD Overclocking > Precision Boost Overdrive;100=1X,200=2X,300=3X,400=4X,500=5X,600=6X,700=7X,800=8X,900=9X,1000=10X
+AOD;00AD;1;CPU Boost Clock Override;Advanced > AMD Overclocking > Precision Boost Overdrive;0=Disabled,1=Enabled (Positive),2=Enabled (Negative)
+AOD;00AE;1;Max CPU Boost Clock Override(+);Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00AF;2;Max CPU Boost Clock Override(-);Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00B1;1;Platform Thermal Throttle Ctrl;Advanced > AMD Overclocking > Precision Boost Overdrive;1=Manual,0=Auto
+AOD;00B2;1;Platform Thermal Throttle Limit;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;00B6;1;Curve Optimizer;Advanced > AMD Overclocking > Precision Boost Overdrive;0=Disable,1=All Cores,2=Per Core,3=Per CCD
+AOD;00B7;1;All Core Curve Optimizer Sign;Advanced > AMD Overclocking > Precision Boost Overdrive;0=Positive,1=Negative
+AOD;00B8;2;All Core Curve Optimizer Magnitude;Advanced > AMD Overclocking > Precision Boost Overdrive;
+AOD;01A8;1;Prochot VRM Throttling;Advanced > AMD Overclocking;255=Auto,0=Enable,1=Disable
+AOD;01AA;1;Peak Current Control;Advanced > AMD Overclocking;255=Auto,0=Enable,1=Disable
+AOD;01B2;1;DDR5 Nitro Mode;Advanced > AMD Overclocking > DDR Options;255=Auto,1=Enable,0=Disable
+AOD;01B4;1;Nitro RX Data;Advanced > AMD Overclocking > DDR Options;255=Auto,1=1,2=2,3=Disable
+AOD;01B5;1;Nitro TX Data;Advanced > AMD Overclocking > DDR Options;255=Auto,0=0,1=1,2=2,3=3,4=Disable
+AOD;01B6;1;Nitro Control Line;Advanced > AMD Overclocking > DDR Options;255=Auto,0=0,1=1,2=Disable
+AOD;01B7;1;Nitro Rx Burst Length;Advanced > AMD Overclocking > DDR Options;255=Auto,0=1X,1=2X,2=4X,3=8X
+AOD;01B8;1;Nitro Tx Burst Length;Advanced > AMD Overclocking > DDR Options;255=Auto,0=1X,1=2X,2=4X,3=8X
+AOD;0212;2;Trcd Wr;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;0214;2;Trcd Rd;Advanced > AMD Overclocking > DDR SPD Timing;
+AOD;023D;1;Bank Refresh Mode;Advanced > AMD Overclocking > DDR Power Options;0=Normal,1=Fine Granularity,2=Mixed Mode,255=Auto
+CBS;0027;1;Platform First Error Handling;Advanced > AMD CBS > CPU Common Options;1=Enabled,0=Disabled,3=Auto
+CBS;0028;1;Core Performance Boost;Advanced > AMD CBS;0=Disabled,1=Auto
+CBS;0029;1;Global C-state Control;Advanced > AMD CBS;0=Disabled,1=Enabled,3=Auto
+CBS;002E;1;ACPI _CST C1 Declaration;Advanced > AMD CBS > CPU Common Options;0=Disabled,1=Enabled,3=Auto
+CBS;002F;1;MCA error thresh enable;Advanced > AMD CBS > CPU Common Options;0=False,1=True,255=Auto
+CBS;0032;1;SMU and PSP Debug Mode;Advanced > AMD CBS > CPU Common Options;0=Disabled,1=Enabled,3=Auto
+CBS;0033;1;PPIN Opt-in;Advanced > AMD CBS > CPU Common Options;0=Disabled,1=Enabled,255=Auto
+CBS;0035;1;SMT Control;Advanced > AMD CBS;0=Disable,1=Auto
+CBS;0036;1;Memory interleaving;Advanced > AMD CBS > Memory Addressing;0=Disabled,1=Enabled,7=Auto
+CBS;0038;1;DRAM map inversion;Advanced > AMD CBS > Memory Addressing;0=Disabled,1=Enabled,3=Auto
+CBS;0039;1;Disable DF to external downstream IP Sync Flood Propagation;Advanced > AMD CBS > DF Common Options;1=Sync flood disabled,0=Sync flood enabled,255=Auto
+CBS;003A;1;Disable DF sync flood propagation;Advanced > AMD CBS > DF Common Options;1=Sync flood disabled,0=Sync flood enabled,3=Auto
+CBS;003B;1;Freeze DF module queues on error;Advanced > AMD CBS > DF Common Options;0=Disabled,1=Enabled,3=Auto
+CBS;003C;1;DF Cstates;Advanced > AMD CBS > DF Common Options;0=Disabled,1=Enabled,255=Auto
+CBS;003D;1;IOMMU;Advanced > AMD CBS;0=Disabled,1=Enabled,15=Auto
+CBS;0064;1;TDP Control;Advanced > AMD CBS > SMU Common Options;1=Manual,0=Auto
+CBS;0065;4;TDP;Advanced > AMD CBS > SMU Common Options;
+CBS;0069;1;PPT Control;Advanced > AMD CBS > SMU Common Options;1=Manual,0=Auto
+CBS;006A;1;Thermal Control;Advanced > AMD CBS > SMU Common Options;1=Manual,0=Auto
+CBS;006B;4;TjMax;Advanced > AMD CBS > SMU Common Options;
+CBS;006F;1;TDC Control;Advanced > AMD CBS > SMU Common Options;1=Manual,0=Auto
+CBS;0070;1;EDC Control;Advanced > AMD CBS > SMU Common Options;1=Manual,0=Auto
+CBS;0075;1;PROCHOT Control;Advanced > AMD CBS > SMU Common Options;1=Manual,0=Auto
+CBS;00B3;1;SNP Memory (RMP Table) Coverage;Advanced > AMD CBS > CPU Common Options;0=Disabled,1=Enabled,2=Custom,255=Auto
+CBS;00B8;1;SMEE;Advanced > AMD CBS > CPU Common Options;0=Disable,1=Enable,3=Auto
+CBS;011A;2;Tcl;Advanced > AMD CBS > DDR SPD Timing;
+CBS;011D;2;Trcd;Advanced > AMD CBS > DDR SPD Timing;
+CBS;0120;2;Trp;Advanced > AMD CBS > DDR SPD Timing;
+CBS;0123;2;Tras;Advanced > AMD CBS > DDR SPD Timing;
+CBS;0126;2;Trc;Advanced > AMD CBS > DDR SPD Timing;
+CBS;0129;2;Twr;Advanced > AMD CBS > DDR SPD Timing;
+CBS;012C;2;Trfc1;Advanced > AMD CBS > DDR SPD Timing;
+CBS;012F;2;Trfc2;Advanced > AMD CBS > DDR SPD Timing;
+CBS;0132;2;TrfcSb;Advanced > AMD CBS > DDR SPD Timing;
+CBS;0135;2;Trtp;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0138;2;TrrdL;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;013B;2;TrrdS;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;013E;2;Tfaw;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0141;2;TwtrL;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0144;2;TwtrS;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0147;2;TrdrdScL;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;014A;2;TrdrdSc;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;014D;2;TrdrdSd;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0150;2;TrdrdDd;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0153;2;TwrwrScL;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0156;2;TwrwrSc;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0159;2;TwrwrSd;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;015C;2;TwrwrDd;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;015F;2;Twrrd;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;0162;2;Trdwr;Advanced > AMD CBS > DDR Non-SPD Timing;
+CBS;016F;1;Power Down Enable;Advanced > AMD CBS > DDR Power Options;0=Disabled,1=Enabled,255=Auto
+CBS;01BD;4;PPT;Advanced > AMD CBS > SMU Common Options;
+CBS;01C6;1;ACPI SRAT L3 Cache As NUMA Domain;Advanced > AMD CBS > ACPI;0=Disabled,1=Enabled,255=Auto
+CBS;0269;1;Infinity Fabric Frequency and Dividers;Advanced > AMD CBS > SMU Common Options;255=Auto,0=100 MHz,1=200 MHz,2=400 MHz,3=500 MHz,4=667 MHz,5=800 MHz,6=933 MHz,7=1067 MHz,8=1100 MHz,9=1120 MHz,10=1143 MHz,11=1200 MHz,12=1250 MHz,13=1257 MHz,14=1280 MHz,15=1300 MHz,16=1320 MHz,17=1333 MHz,18=1367 MHz,19=1371 MHz,20=1400 MHz,21=1433 MHz,22=1440 MHz,23=1467 MHz,24=1485 MHz,25=1500 MHz,26=1533 MHz,27=1560 MHz,28=1567 MHz,29=1600 MHz,30=1633 MHz,31=1650 MHz,32=1667 MHz,33=1680 MHz,34=1700 MHz,35=1733 MHz,36=1750 MHz,37=1760 MHz,38=1767 MHz,39=1800 MHz,40=1833 MHz,41=1867 MHz,42=1900 MHz,43=1920 MHz,44=1933 MHz,45=1950 MHz,46=1960 MHz,47=1967 MHz,48=2000 MHz,49=2033 MHz,50=2067 MHz,51=2100 MHz,52=2133 MHz,53=2167 MHz,54=2200 MHz,55=2233 MHz,56=2267 MHz,57=2300 MHz,58=2333 MHz,59=2367 MHz,60=2400 MHz,61=2433 MHz,62=2467 MHz,63=2500 MHz,64=2550 MHz,65=2600 MHz,66=2650 MHz,67=2700 MHz,68=2750 MHz,69=2800 MHz,70=2850 MHz,71=2900 MHz,72=2950 MHz,73=3000 MHz,74=333 MHz,75=533 MHz,76=1050 MHz,77=1066 MHz
+CBS;026C;1;Memory Context Restore;Advanced > AMD CBS > DDR Memory Features;255=Auto,1=Enabled,0=Disabled
+CBS;02D8;1;ECO Mode;Advanced > AMD CBS > SMU Common Options;1=Enable,2=Enable - 105W,0=Disable
+CBS;02D9;1;CPPC Dynamic Preferred Cores;Advanced > AMD CBS > SMU Common Options;0=Frequency,1=Cache,2=Driver,255=Auto
+CBS;02DE;1;Power Supply Idle Control;Advanced > AMD CBS > CPU Common Options;1=Low Current Idle,0=Typical Current Idle,255=Auto
+CBS;0372;1;Log Transparent Errors;Advanced > AMD CBS > CPU Common Options;0=Disabled,1=Enabled,3=Auto
+CBS;0373;1;AVX512;Advanced > AMD CBS > CPU Common Options;1=Enabled,0=Disabled,255=Auto
+CBS;0374;1;MONITOR and MWAIT disable;Advanced > AMD CBS > CPU Common Options;1=Enabled,0=Disabled,255=Auto
+CBS;0376;1;CPU Speculative Store Modes;Advanced > AMD CBS > CPU Common Options;255=Auto,0=Balanced,1=More Speculative,2=Less Speculative
+CBS;0378;1;SVM Enable;Advanced > AMD CBS > CPU Common Options;1=Enabled,0=Disabled,255=Auto
+CBS;03DE;1;Latency Under Load (LUL);Advanced > AMD CBS > CPU Common Options;0=Enabled,1=Disabled,255=Auto
+CBS;0485;1;Pluton Attribute Control;Advanced > AMD CBS > SOC Miscellaneous Control;0=Disabled,1=Enabled
+SETUP;008A;1;Easy OverClocking;Tool;0=Normal,1=PBO Enhancement,2=Extreme Tuning,3=Customized
+SETUP;0090;1;Above 4G Decoding;PCI Subsystem Settings;0=Disabled,1=Enabled
+SETUP;0091;1;Resize BAR Support;PCI Subsystem Settings;0=Disabled,1=Enabled
+SETUP;00BF;1;Launch CSM;CSM (Compatibility Support Module);0=Disabled,1=Enabled
+SETUP;00CF;1;Download and Install ASUS DriverHub;Auto Install ASUS Utilities;0=Disabled,1=Enabled
+SETUP;00D1;1;USB power delivery in Soft Off state (S5);Onboard Devices Configuration;0=Disabled,1=Enabled
+SETUP;00D2;1;USB power delivery in S4 state;Onboard Devices Configuration;0=Disabled,1=Enabled
+SETUP;00E1;1;Firmware TPM switch;AMD fTPM configuration;0=Enable Firmware TPM,1=Enable HSP Firmware TPM,2=Disable Firmware TPM
+SETUP;00E3;1;CPU PCIE ASPM Mode Control;Onboard Devices Configuration;0=Disabled,1=L0s Entry,2=L1 Entry,3=L0s And L1 Entry,255=Auto
+SETUP;00E5;1;PCIEX16_1 Bandwidth Bifurcation Configuration;Onboard Devices Configuration;0=Auto Mode,1=PCIE X16 Mode,2=PCIE RAID Mode,4=GPU with M.2 storage
+SETUP;00E6;1;USB Audio Controller;Onboard Devices Configuration;0=Disabled,1=Enabled
+SETUP;00E7;1;Bluetooth Controller;Onboard Devices Configuration;0=Disabled,1=Enabled
+SETUP;00E8;1;Wi-Fi Controller;Onboard Devices Configuration;0=Disabled,1=Enabled
+SETUP;00EC;1;Integrated Graphics;NB Configuration;0=Disabled,2=Force,255=Auto
+SETUP;00F1;1;SVM Mode;CPU Configuration;0=Disabled,1=Enabled
+SETUP;00F6;1;Chipset Link Mode;PCIE Link Speed;0=Auto,1=GEN 1,2=GEN 2,3=GEN 3,4=GEN 4
+SETUP;00F7;1;M.2_1 Link Mode;PCIE Link Speed;0=Auto,1=GEN 1,2=GEN 2,3=GEN 3,4=GEN 4,5=GEN 5
+SETUP;00F8;1;USB4 Link Mode;PCIE Link Speed;0=Auto,1=GEN 1,2=GEN 2,3=GEN 3,4=GEN 4,5=GEN 5
+SETUP;00F9;1;PCIEX16(G5) Link Mode;PCIE Link Speed;0=Auto,1=GEN 1,2=GEN 2,3=GEN 3,4=GEN 4,5=GEN 5
+SETUP;00FA;1;M.2_2 Link Mode;PCIE Link Speed;0=Auto,1=GEN 1,2=GEN 2,3=GEN 3,4=GEN 4,5=GEN 5
+SETUP;00FD;1;PCIEX16(G4)/M.2_3(G4) Link Mode;PCIE Link Speed;0=Auto,1=GEN 1,2=GEN 2,3=GEN 3,4=GEN 4
+SETUP;0105;1;M.2_4 Link Mode;PCIE Link Speed;0=Auto,1=GEN 1,2=GEN 2,3=GEN 3,4=GEN 4
+SETUP;012F;1;Choose your background scene;Tool;0=ROG default,1=Se7en

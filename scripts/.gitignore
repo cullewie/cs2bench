@@ -1,0 +1,13 @@
+# Betik çıktıları
+bench_progress.txt
+bench_stop.txt
+sonuc/
+console_log/
+*.etl
+
+# PresentMon ayrıca indirilir
+windows/PresentMon-*.exe
+
+# Windows
+Thumbs.db
+desktop.ini
