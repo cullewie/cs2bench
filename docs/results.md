@@ -10,9 +10,9 @@ Her fark, aynı testteki kontrol koşularına göredir. Farklı testlerin değer
 
 ## CS2 ayarları
 
-Her satır, tek ayar değiştirilerek alınan 2 veya 3 benchmark kaydının ortalamasıdır. **Kontrol**, bu sistemin mevcut ayarlarıyla gün boyunca alınan 37 kaydın ortalamasıdır (PC gecikmesi: 35 kayıt). **p99:** Karelerin %99'unda gecikme bu değerin altındadır. Kayıtlar 23–24.12 tarihlerinde CapFrameX ile alındı.
+Her satır, tek ayar değiştirilerek alınan 2 veya 3 benchmark kaydının ortalamasıdır. **Kontrol (23–24.12)**, o günlerin ayarlarıyla alınan 37 kaydın ortalamasıdır (PC gecikmesi: 35 kayıt). 25.12 testlerinde kontrol, aynı başlık altındaki kalın satırdır. **p99:** Karelerin %99'unda gecikme bu değerin altındadır. Kayıtlar CapFrameX ile alındı.
 
-Kontrol kayıtları gün içinde şu aralıklarda değişti: ortalama FPS 996–1017, %1 low 328–342, %0,1 low 268–300, PC gecikmesi 2,50–2,59 ms. Bu aralığın içindeki bir fark, ayarın etkisi olarak görülemez.
+23–24.12 kontrol kayıtları gün içinde şu aralıklarda değişti: ortalama FPS 996–1017, %1 low 328–342, %0,1 low 268–300, PC gecikmesi 2,50–2,59 ms. Bu aralığın içindeki bir fark, ayarın etkisi olarak görülemez. 25.12 testlerinde Reflex kapalıydı ve ekran kartı ayarı farklıydı. Bu satırları 23–24.12 satırlarıyla karşılaştırmayın.
 
 <p><img src="img/cs2-gecikme-tr.svg" alt="CS2 ayarları: ortalama ve p99 PC gecikmesi" width="900"></p>
 
@@ -30,14 +30,22 @@ Kontrol kayıtları gün içinde şu aralıklarda değişti: ortalama FPS 996–
 
 <p><img src="img/nvidia-fps-tr.svg" alt="NVIDIA ayarları: ortalama FPS, yüzde 1 low ve yüzde 0,1 low" width="900"></p>
 
-## 48 ayarın karşılaştırması
+## Ekran kartı hız aşırtma
+
+<p><img src="img/gpu-gecikme-tr.svg" alt="Hız aşırtma ve güç sınırı: ortalama ve p99 PC gecikmesi" width="900"></p>
+
+<p><img src="img/gpu-capframex-fps-tr.svg" alt="Hız aşırtma ve güç sınırı: ortalama FPS, yüzde 1 low ve yüzde 0,1 low" width="900"></p>
+
+25.12 testinde +425 / +3000, PC gecikmesini 0,15 ms kısalttı. Ölçülen en yüksek kart gücü 190 W'tır, güç sınırına ulaşılmadı. 350 W ile 300 W arasında fark ölçülmedi. Ayrıntı: [Ekran kartı](gpu.md#gecikme-ve-güç-sınırı-2512).
+
+## 51 ayarın karşılaştırması
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="img/ayarlar-tr-dark.svg">
-<img src="img/ayarlar-tr-light.svg" alt="48 ayarın kontrol koşularına göre farkı: PC gecikmesi, kareden kareye fark, yüzde 1 low ve ortalama FPS" width="900">
+<img src="img/ayarlar-tr-light.svg" alt="51 ayarın kontrol koşularına göre farkı: PC gecikmesi, kareden kareye fark, yüzde 1 low ve ortalama FPS" width="900">
 </picture></p>
 
-Gri bant, 23–24.12 kontrol koşularının kendi oturum ortalamasından en büyük sapmasıdır (PC gecikmesi ±0,05 ms, kareden kareye fark ±%3,4, %1 low ±%0,8, FPS ±%0,7). Bir çubuk, ayarın bütün koşuları bandın aynı tarafında dışarıda kaldığında renklidir.
+Gri bant, kontrol koşularının kendi test ortalamasından en büyük sapmasıdır (PC gecikmesi ±0,05 ms, kareden kareye fark ±%3,4, %1 low ±%0,8, FPS ±%0,8). Bir çubuk, ayarın bütün koşuları bandın aynı tarafında dışarıda kaldığında renklidir. MSAA ve ekran kartı satırları 25.12, diğer satırlar 23–24.12 testlerindendir.
 
 ## Gecikmeyi değiştirenler
 
@@ -46,11 +54,13 @@ Gri bant, 23–24.12 kontrol koşularının kendi oturum ortalamasından en büy
 | [Vulkan (`-vulkan`)](windows.md#cs2-ayarları-capframex-testleri) | **+1,08 ms** | +2,01 ms | +%84 | −%6,0 |
 | [HAGS kapalı](windows.md#kurulum-ayarları-capframex-testleri) | **+0,25 ms** | +0,23 ms | −%2 | −%2,5 |
 | [Gölge kalitesi Yüksek (Düşük yerine)](windows.md#cs2-ayarları-capframex-testleri) | **+0,25 ms** | +0,46 ms | +%3 | −%6,2 |
+| [MSAA 2x (kapalı yerine)](windows.md#msaa) | **+0,24 ms** | +0,38 ms | 0 | −%3,9 |
 | [İşlemci boşta kalma kapalı ("idle off")](windows.md#güç-planı) | **+0,15 ms** | +0,23 ms | +%28 | −%7,4 |
+| [Ekran kartı hız aşırtma +425 / +3000 (stok saat yerine)](gpu.md#gecikme-ve-güç-sınırı-2512) | **−0,15 ms** | −0,26 ms | +%1 | +%1,4 |
 | [NVIDIA kare kuyruğu 2 (1 yerine)](windows.md#nvidia-ayarları-tek-tek-capframex) | **+0,08 ms** | +0,16 ms | 0 | −%0,5 |
 | [CS2'yi CPU 0 dışında çalıştırma](windows.md#gecikme-ve-akıcılık) | **−0,07 ms** | +0,05 ms | −%11 | +%2,4 |
 
-Vulkan, HAGS, gölge ve "idle off" farkları ölçüm sapmasından açıkça büyüktür. Son iki satırın farkı sapma sınırına yakındır. Güç planı satırlarında FPS farkı, oturum içi kaymaya göre düzeltildi.
+Vulkan, HAGS, gölge, MSAA, "idle off" ve hız aşırtma farkları ölçüm sapmasından açıkça büyüktür. Son iki satırın farkı sapma sınırına yakındır. Güç planı satırlarında FPS farkı, oturum içi kaymaya göre düzeltildi.
 
 ## Gecikmeyi değiştirmeyenler
 
@@ -97,6 +107,12 @@ Vulkan, HAGS, gölge ve "idle off" farkları ölçüm sapmasından açıkça bü
 | Anizotropik filtre optimizasyonu On | −0,01 ms | +0,05 ms | 0 | −%0,2 |
 | Anizotropik örnek optimizasyonu On | −0,02 ms | 0 | +%1 | −%0,4 |
 
+**Ekran kartı** ([ayrıntı](gpu.md#gecikme-ve-güç-sınırı-2512))
+
+| Ayar | PC gecikmesi | Gecikme p99 | Kareden kareye fark | FPS |
+|---|---|---|---|---|
+| Güç sınırı 350 W (300 W yerine) | −0,01 ms | −0,02 ms | −%1 | +%0,3 |
+
 - **Win32PrioritySeparation:** 5 ms'den uzun kareler 38 ile daha azdı. Koşu sayısı bunu kanıtlamak için yetersizdir.
 - **NVIDIA:** 2x, 4x, 8x, 12x ve Off [Point] anizotropik filtre değerleri de gecikmeyi değiştirmedi. Tek ayar testlerinde blok başına 2 koşu vardır.
 - **[Legacy Flip](windows.md#tam-ekran-iyileştirmelerini-kapatma-legacy-flip):** Ekim ölçümünde kare başlangıcından ekrana geçen süre de aynıydı (+0,02 ms). Kareden kareye fark o testte kaydedilmedi.
@@ -105,7 +121,7 @@ Vulkan, HAGS, gölge ve "idle off" farkları ölçüm sapmasından açıkça bü
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="img/gecikme-zaman-tr-dark.svg">
-<img src="img/gecikme-zaman-tr-light.svg" alt="Altı ayarda PC gecikmesinin 100 saniyelik benchmark boyunca değişimi" width="900">
+<img src="img/gecikme-zaman-tr-light.svg" alt="Sekiz ayarda PC gecikmesinin 100 saniyelik benchmark boyunca değişimi" width="900">
 </picture></p>
 
 <p><picture>
@@ -134,6 +150,8 @@ Karşılaştırılan koşula göre fark. Düşük değer daha akıcıdır ([öl�
 |---|---|---|---|
 | İşlemci boşta kalma kapalı | **+%28** | **+%22** | +%15 |
 | Çekirdek park eden güç planı (RapidOS) | **+%15** | **+%11** | +%9 |
+| Ekran kartı hız aşırtma +425 / +3000 | +%1 | +%4 | 0 |
+| MSAA 2x (kapalı yerine) | 0 | 0 | 0 |
 | Arka plan uygulamaları Idle önceliğinde | +%1 | 0 | +%1 |
 | Dengeli, Yüksek performans, Atlas veya "En iyi performans" güç modu (özel plan yerine) | −%2 ile 0 | −%1 ile 0 | −%2 ile +%1 |
 | CPU 0 dışlama | **−%11** | **−%6** | −%4 |
@@ -184,6 +202,8 @@ BIOS testlerinde gecikme ölçülmedi. 18.10 ve 19.10 sonuçları birbiriyle kar
 
 ### Ekran kartı
 
+Ekim ölçümleri:
+
 <p><img src="img/gpu-fps-tr.svg" alt="Ekran kartı hız aşırtma: ortalama FPS ve P1 FPS" width="900"></p>
 
 <p><img src="img/superposition-tr.svg" alt="Ekran kartı hız aşırtma: Superposition puanları" width="900"></p>
@@ -192,7 +212,7 @@ Superposition puanları aynı ayarla bile iki kümeye ayrılır (yaklaşık 1605
 
 | Ayar | Ortalama FPS | Not |
 |---|---|---|
-| Hız aşırtma: çekirdek +400, bellek +2750, güç %116 | **+%2,6** (gölge Yüksek ile +425: **+%3,3**) | Günlük değer: +425 / +3000 / %116 ([Ekran kartı](gpu.md#günlük-ayar-msi-afterburner-profil-1)) |
+| Hız aşırtma: çekirdek +400, bellek +2750, güç %116 | **+%2,6** (gölge Yüksek ile +425: **+%3,3**) | Günlük değer: +425 / +3000 / %116 ([Ekran kartı](gpu.md#günlük-ayar-msi-afterburner-profil-1)). Gecikmesi 25.12'de ölçüldü ([ölçüm](gpu.md#gecikme-ve-güç-sınırı-2512)). |
 | Çekirdek +400, +425 veya +450 | Sapma içinde (±%0,3) | +450 iki kez sürücü hatası verdi |
 | Yalnızca bellek (+200'den +2750'ye) | +%0,2 | |
 | Core Voltage %100 | Etki yok, +8 W | |

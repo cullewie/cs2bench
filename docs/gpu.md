@@ -17,7 +17,7 @@ Kart: GIGABYTE GeForce RTX 5070 Ti AERO OC 16G. Her kart farklıdır. Bu değerl
 
 Afterburner'da yalnızca bu profil vardır (yuva 1). Diğer yuvalar boştur.
 
-CS2 yükünde çekirdek yaklaşık 3195 MHz'de çalışır (stok 2775 MHz). Bellek 17001 MHz'de çalışır (stok 14001 MHz, 28 Gbps yerine 34 Gbps). CS2'de güç gölge Düşük ile yaklaşık 150 W, gölge Yüksek ile 165 W'tır. Güç sınırına ulaşılmaz.
+CS2 yükünde çekirdek yaklaşık 3195 MHz'de çalışır (stok 2775 MHz). Bellek 17001 MHz'de çalışır (stok 14001 MHz, 28 Gbps yerine 34 Gbps). CS2'de güç gölge Düşük ile yaklaşık 150 W, gölge Yüksek ile 165 W'tır. Güç sınırına ulaşılmaz ([ölçüm](#gecikme-ve-güç-sınırı-2512)).
 
 **+450 ve +425:** +450 aşağıdaki stres testlerinin hepsini geçti. Ama CS2'de iki kez sürücü hatası verdi (`nvlddmkm` 153). 24.10'daki hata, shader önbelleği temizlendikten sonraki ilk oturumdaydı. 26.10'daki hata, yeni açılan CS2'nin ilk koşusundaydı. Kart soğukken (42–45 °C) ve yük hafifken (harita yüklenirken, menüde) +450'de saat 3255–3262 MHz'e çıkar. Bu, ölçülen çökme sınırının (3247–3250 MHz) üstündedir. Isınmış kartta en yüksek değer 3232–3247 MHz'tir. +425'te aynı soğuk durumda en yüksek değer 3232 MHz'tir. CS2, +400, +425 ve +450 ile aynı FPS'i verdi. Bu yüzden günlük değer +425'tir. Sürücü hatası olursa +400'e düşün. FPS kaybı olmaz.
 
@@ -73,6 +73,29 @@ P1 değeri hiçbir ekran kartı ayarında ölçülebilir şekilde değişmedi.
 - Fark ölçüm sapmasının içindedir (±3 FPS).
 - CS2'de efektif saat bildirilen saate eşittir. Saat kırpılması yoktur.
 - Core Voltage %100, Crossbar ve System saatlerini ~%2 artırır (2302 → 2347 MHz). FPS değişmez, güç 8 W artar.
+
+### Gecikme ve güç sınırı (25.12)
+
+**Sonuç:** +425 / +3000, PC gecikmesini 0,15 ms (%5) kısalttı. 350 W güç sınırı ile 300 W arasında fark ölçülmedi.
+
+<p><img src="img/gpu-gecikme-tr.svg" alt="Hız aşırtma ve güç sınırı: ortalama ve p99 PC gecikmesi" width="900"></p>
+
+<p><img src="img/gpu-capframex-fps-tr.svg" alt="Hız aşırtma ve güç sınırı: ortalama FPS, yüzde 1 low ve yüzde 0,1 low" width="900"></p>
+
+Dört koşul tek bir CS2 oturumunda CapFrameX ile ölçüldü (`G115`). 1 ısınma koşusundan sonra sıra şöyledir: hız aşırtma 350 W, hız aşırtma 300 W, stok 300 W, stok 350 W ve ardından aynı dizinin tersi. Koşul başına 2 kayıt vardır. Her kayıt 100 saniyedir. Sürücü 621.47, 1280 × 960, gölge Düşük, MSAA 2x, Reflex kapalı. Saat ofseti ve güç sınırı `nvml.dll` ile yazıldı ([Afterburner'sız yol](#notlar)).
+
+| Koşul | PC gecikmesi (ortalama / p99) | Kareden kareye fark | 5 ms üstü kare (koşu koşu) | %1 low | %0,1 low | FPS | Saat (çekirdek / bellek) | Güç (ortalama / en yüksek) |
+|---|---|---|---|---|---|---|---|---|
+| Stok saat, 300 W (stok) | 2,80 / 4,99 ms | 0,272 ms | 0, 0 | 332,6 | 289,7 | 982,6 | 2782 / 14001 MHz | 141 / 174 W |
+| Stok saat, 350 W | 2,77 / 4,96 ms | 0,267 ms | 0, 0 | 336,2 | 293,3 | 985,9 | 2782 / 14001 MHz | 141 / 175 W |
+| +425 / +3000, 300 W | 2,63 / 4,72 ms | 0,273 ms | 0, 1 | 332,8 | 291,6 | 996,9 | 3195 / 17001 MHz | 148 / 188 W |
+| +425 / +3000, 350 W | 2,65 / 4,70 ms | 0,273 ms | 0, 0 | 331,4 | 289,6 | 998,8 | 3202 / 17001 MHz | 149 / 190 W |
+
+- **Hız aşırtma:** Aynı güç sınırındaki dört koşu çiftinin hepsinde gecikme 0,11 ile 0,18 ms arasında kısadır. p99 0,26 ms kısaldı. Kare başına GPU süresi %5 kısaldı, FPS %1,4 arttı.
+- **Güç sınırı:** Ölçülen en yüksek güç 190 W'tır, stok sınır 300 W'tır. 5 saniyede bir alınan 176 ölçümün hiçbirinde güç sınırı devrede değildi. 350 W ile 300 W arasındaki gecikme farkı hız aşırtmalı durumda +0,02 ms, stok saatte −0,03 ms'dir. Fark iki durumda ters yöndedir ve ölçüm sapması içindedir.
+- **Akıcılık:** Hız aşırtmada kareden kareye fark (+%1) ve %1 low (−%0,7) sapma içindedir. Animasyon hatası %4 arttı (0,242 yerine 0,252 ms).
+- Test sırasında sürücü hatası oluşmadı.
+- Ham veri: [`capframex-runs.csv`](../data/capframex-runs.csv) ve [`capframex/`](../data/capframex), `G115`. Kart saati ve gücü: [`capframex-gpu.csv`](../data/capframex-gpu.csv).
 
 ## Voltaj kilidini açmak (Core Voltage %100)
 

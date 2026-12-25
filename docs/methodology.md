@@ -8,15 +8,15 @@ Bu sayfa, sonuçların nasıl ölçüldüğünü ve nasıl okunacağını açık
 |---|---|
 | İşlemci | AMD Ryzen 7 9800X3D (8 çekirdek, 16 thread, tek CCD, 3D V-Cache) |
 | Anakart | ASUS ROG STRIX X870-A GAMING WIFI |
-| BIOS | 2503 (2402 sürümünden güncellendi) |
+| BIOS | 2503 (2402 sürümünden güncellendi). Aralık testlerinde 2604 |
 | Bellek | G.Skill F5-8000J4048F24GX2-TZ5RK, 2 × 24 GB, SK Hynix M-die, tek rank, A2 ve B2 yuvaları |
 | Ekran kartı | GIGABYTE GeForce RTX 5070 Ti AERO OC 16G |
 | Ekran | Alienware AW2523HF, 1920×1080, 360 Hz, DisplayPort |
 | Soğutucu | Arctic Liquid Freezer III Pro 360 |
 | Depolama | Samsung 980 PRO 500 GB |
 | İşletim sistemi | Windows 11 Pro, derleme 26300 |
-| Ekran kartı sürücüsü | NVIDIA 617.42 (26.10'a kadar), 621.01 (26.10 akşamı), 621.12 (02.11) |
-| Ekran kartı ayar aracı | MSI Afterburner 4.6.6 |
+| Ekran kartı sürücüsü | NVIDIA 617.42 (26.10'a kadar), 621.01 (26.10 akşamı), 621.12 (02.11), 621.47 (23–25.12) |
+| Ekran kartı ayar aracı | MSI Afterburner 4.6.6. 25.12 testlerinde NVML (`nvml.dll`) |
 | Ağ bağdaştırıcısı | Intel I226-V, 2,5 Gbps |
 | Fare | 8000 Hz yoklama hızı, kablosuz alıcı |
 
@@ -136,7 +136,7 @@ Sonuçları yorumlarken bu sınırları göz önünde tutun.
 - **Benchmark ve maç farkı:** Benchmark haritasında bot vardır, sunucu yükü yoktur. Maçta ortalama FPS, benchmarka göre yaklaşık %27 düşük ölçüldü. Benchmark sonuçları maç performansının birebir karşılığı değildir.
 - **Ekran kartı kararlılığı:** +450 sentetik testlerin hepsini geçti (toplam yaklaşık 2 saat 20 dakika), ama CS2'de iki kez çöktü. Günlük değer +425, soğuk açılış dahil 5 CS2 koşusunda temiz geçti. +425 için ayrı uzun sentetik test yapılmadı. Uzun oyun oturumlarında ve sıcak ortamda kararlılığı izleyin.
 - **CS2 sürümü:** Windows ve ekran kartı testleri, BIOS testlerinden sonraki bir CS2 sürümünde yapıldı. İki gruptaki FPS değerlerini doğrudan karşılaştırmayın.
-- **Oyun ayarları:** Gölge kalitesi 26.10'da Düşük'ten Yüksek'e alındı. Bu tarihten önceki ve sonraki FPS değerlerini doğrudan karşılaştırmayın.
+- **Oyun ayarları:** Gölge kalitesi 26.10'da Düşük'ten Yüksek'e alındı. Bu tarihten önceki ve sonraki FPS değerlerini doğrudan karşılaştırmayın. 25.12 testlerinde (MSAA, hız aşırtma, güç sınırı) Reflex kapalıydı ve MSAA ile ekran kartı ayarı 23–24.12 testlerinden farklıydı. Bu iki grubun değerlerini de doğrudan karşılaştırmayın.
 - **FCLK 2200 kararlılığı:** Yalnızca yaklaşık 16 dakikalık CS2 testi ve sonraki günlerin açılış sonrası WHEA kontrolleri yapıldı. Uzun kullanımda WHEA 19 olaylarını izleyin.
 
 ### Test edilmeyen konular
@@ -145,7 +145,7 @@ Sonuçları yorumlarken bu sınırları göz önünde tutun.
 |---|---|
 | Secure Boot, TPM, IOMMU, HVCI, SVM, CSM | FACEIT denetler. Bu ayarlara dokunulmadı. |
 | DDR5-6400 1:1, gevşek zamanlamalar veya yüksek SOC voltajıyla | 6000 zamanlamalarıyla iki kez mavi ekran verdi. Gevşek ayarlar denenmedi. Mevcut ölçümler 6000, 6200 ve 8000 arasında güvenilir bir FPS farkı ortaya koymuyor. |
-| CS2 grafik ayarları (MSAA, doku kalitesi vb.) | Gölge kalitesi, Reflex ve Vulkan dışında ölçülmedi. |
+| CS2 grafik ayarları (doku kalitesi, MSAA 4x ve 8x vb.) | Gölge kalitesi, MSAA 2x, Reflex ve Vulkan dışında ölçülmedi. |
 | Thermal Limit, PBO limitleri, daha derin Curve Optimizer | İşlemci saat tavanındadır ve güç sınırından uzaktır. Kazanç beklenmez. Bu işlemci örneği −15'te CS2 sırasında çöktü (önceki Windows kurulumu, kullanıcı beyanı). |
 | Turbo Game Mode, Gaming Adaptive CCD Parker | Çift CCD'li işlemciler içindir. 9800X3D tek CCD'lidir. |
 | Process Lasso, PBO2 Tuner gibi çekirdek sürücüsü yükleyen araçlar | Kullanılmadı. |

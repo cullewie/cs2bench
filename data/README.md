@@ -22,8 +22,9 @@ Bu klasör, depodaki tüm sonuçların ham verisini içerir. Ölçüm tabloları
 | [`bios-aod-fields.csv`](bios-aod-fields.csv) | 227 | AMD Overclocking değişkeninin (AodSetupRpl) alanları |
 | [`windows-gpu-runs.csv`](windows-gpu-runs.csv) | 308 | Windows, ekran kartı, FCLK, sunum kipi, gölge, RAM, BCLK, sürücü, Curve Optimizer, başlatma seçeneği, custom OS, Oyun Modu, gecikme, arka plan önceliği ve güç planı testlerinin CS2 koşuları |
 | [`latency-runs.csv`](latency-runs.csv) | 42 | Gecikme, arka plan önceliği ve güç planı testlerinin kayıt koşuları: kare süresi yüzdelikleri, akıcılık ölçütleri, kare başlangıcından ekrana süre ve PC gecikmesi |
-| [`capframex-runs.csv`](capframex-runs.csv) | 150 | 23–24.12 Windows, NVIDIA ve CS2 ayarı testlerinin CapFrameX kayıtları: FPS, kare süresi yüzdelikleri, PC gecikmesi ve takılma sayıları |
-| [`capframex/`](capframex) | 150 dosya | Aynı kayıtların kare verisi: `D1` … `D6` ve `G50` … `G57` kare kare (`.csv.gz`), `G58` … `G114` dağılım özeti (`.txt.gz`) |
+| [`capframex-runs.csv`](capframex-runs.csv) | 162 | 23–25.12 Windows, NVIDIA, CS2 ve ekran kartı testlerinin CapFrameX kayıtları: FPS, kare süresi yüzdelikleri, PC gecikmesi ve takılma sayıları |
+| [`capframex/`](capframex) | 162 dosya | Aynı kayıtların kare verisi: `D1` … `D6` ve `G50` … `G57` kare kare (`.csv.gz`), `G58` … `G119` dağılım özeti (`.txt.gz`) |
+| [`capframex-gpu.csv`](capframex-gpu.csv) | 264 | 25.12 kayıtları (`G115` … `G119`) sırasında ekran kartı ölçümleri: saat, güç, sıcaklık, yük ve güç sınırı |
 | [`power-plan-cpu.csv`](power-plan-cpu.csv) | 24 | Güç planı testinin kayıt koşularında HWiNFO işlemci özeti: çekirdek saatleri, efektif saat, C6 ve C0, paket gücü, sıcaklık |
 | [`gpu-superposition.csv`](gpu-superposition.csv) | 53 | Unigine Superposition 1080p Extreme puanları |
 | [`gpu-stability.csv`](gpu-stability.csv) | 24 | Ekran kartı kararlılık testleri |
@@ -161,11 +162,13 @@ Windows ve ekran kartı testlerinin (23.10–03.11.2026) her CS2 koşusu. `G21` 
 
 ## capframex-runs.csv
 
-23–24.12 testlerinin kayıt koşuları ([kurulum ayarları](../docs/windows.md#kurulum-ayarları-capframex-testleri), [NVIDIA ayarları](../docs/windows.md#nvidia-ayarları-tek-tek-capframex), [Win32PrioritySeparation](../docs/windows.md#win32priorityseparation), [CS2 ayarları](../docs/windows.md#cs2-ayarları-capframex-testleri)). Her satır bir CapFrameX 1.9.3 kaydıdır: benchmark kayıtları 100, 23.12 deathmatch kayıtları (`D1` … `D6`) 120 saniyedir. Deathmatch kayıtlarında oyun içi görüntü ayarları kaydedilmedi. Isınma koşuları kaydedilmedi. CS2 affinity maskesi `0xFFFF`, ekran kartı stoktur.
+23–25.12 testlerinin kayıt koşuları ([kurulum ayarları](../docs/windows.md#kurulum-ayarları-capframex-testleri), [NVIDIA ayarları](../docs/windows.md#nvidia-ayarları-tek-tek-capframex), [Win32PrioritySeparation](../docs/windows.md#win32priorityseparation), [CS2 ayarları](../docs/windows.md#cs2-ayarları-capframex-testleri), [MSAA](../docs/windows.md#msaa), [ekran kartı](../docs/gpu.md#gecikme-ve-güç-sınırı-2512)). Her satır bir CapFrameX 1.9.3 kaydıdır: benchmark kayıtları 100, 23.12 deathmatch kayıtları (`D1` … `D6`) 120 saniyedir. Deathmatch kayıtlarında oyun içi görüntü ayarları kaydedilmedi. Isınma koşuları kaydedilmedi. CS2 affinity maskesi `0xFFFF`'tir (tüm çekirdekler).
+
+`D1` … `G114` kayıtlarında ekran kartı stoktur. `G115` … `G119` kayıtlarında (25.12) Reflex kapalı, gölge Düşük'tür. `G115` tek bir CS2 oturumudur: MSAA 2x, ekran kartı ayarı `Kosul` sütunundadır. `G116` … `G119` dört ayrı CS2 işlemidir: ekran kartı +425 / +3000 / 350 W, MSAA değeri `Kosul` sütunundadır. Çekirdek ve bellek ofseti Afterburner birimindedir (MHz).
 
 | Sütun | Anlamı | Birim |
 |---|---|---|
-| `Tarih`, `Saat`, `Oturum`, `Kosu` | Tarih, kaydın bittiği yerel saat, CS2 oturumu (`G50` … `G114`) veya deathmatch kaydı (`D1` … `D6`) ve sıra | |
+| `Tarih`, `Saat`, `Oturum`, `Kosu` | Tarih, kaydın bittiği yerel saat, CS2 oturumu (`G50` … `G119`) veya deathmatch kaydı (`D1` … `D6`) ve sıra | |
 | `Kosul` | Bloktaki ayar durumu | |
 | `HAGS` | CapFrameX'in kaydettiği HAGS durumu | |
 | `Fare_Hz` | Fare raporlama hızı | Hz |
@@ -179,7 +182,7 @@ Windows ve ekran kartı testlerinin (23.10–03.11.2026) her CS2 koşusu. `G21` 
 | `Maks1s_P50_ms` | Her saniyedeki en uzun karenin medyanı | ms |
 | `Kare_4ms_ustu` … `Kare_8ms_ustu` | 4, 5, 6 ve 8 ms'den uzun kare sayısı | |
 | `Kare_verisi` | Kare verisinin dosyası | |
-| `JSON_SHA256` | Özgün CapFrameX JSON dosyasının SHA-256 değeri. JSON dosyaları boyutları nedeniyle depoda yoktur. `G73` … `G114` için boştur, çünkü özgün dosyalar ölçüm yapılan bilgisayardan alınmadı. | |
+| `JSON_SHA256` | Özgün CapFrameX JSON dosyasının SHA-256 değeri. JSON dosyaları boyutları nedeniyle depoda yoktur. `G73` … `G119` için boştur, çünkü özgün dosyalar ölçüm yapılan bilgisayardan alınmadı. | |
 
 `capframex/*.csv.gz` dosyalarının sütunları: `MsBetweenPresents`, `PcLatency`, `GpuActive`, `CpuActive`, `AnimationError` (ms, 3 ondalık, kare sırasıyla). `PcLatency` için `0`, o karede değer olmadığını gösterir.
 
@@ -188,6 +191,21 @@ Windows ve ekran kartı testlerinin (23.10–03.11.2026) her CS2 koşusu. `G21` 
 - `FT`, `PCL`, `GPU`, `CPU`, `ANIM`, `FARK`: kare süresi, PC gecikmesi, GPU aktif, CPU aktif, animasyon hatası ve art arda iki karenin farkı. İlk sayı değer sayısıdır. Sonraki sayılar küçükten büyüğe sıralı değerlerdir ve her sayı bir önceki değere göre farktır. `fark:n`, değerin `n` kez geçtiğini gösterir. `-2147483648`, o karede değer olmadığını gösterir.
 - `SANIYE`: her saniye için kare sayısı, en uzun kare ve ortalama PC gecikmesi (`:` ile ayrılmış).
 - `UZUN`: 4 ms'den uzun her kare için kayıttaki zaman, kare süresi, CPU aktif, GPU aktif ve PC gecikmesi.
+
+## capframex-gpu.csv
+
+25.12 kayıtları (`G115` … `G119`) sırasında `nvidia-smi` ile 5 saniyede bir alınan ekran kartı ölçümleri. Her kayıtta 22 ölçüm vardır.
+
+| Sütun | Anlamı | Birim |
+|---|---|---|
+| `Tarih`, `Oturum`, `Kosu` | Tarih, CS2 oturumu ve koşu (`capframex-runs.csv` ile aynı) | |
+| `Olcum` | Kayıttaki ölçüm sırası | |
+| `GPU_MHz`, `Bellek_MHz` | Çekirdek ve bellek saati | MHz |
+| `GPU_W` | Kart gücü | W |
+| `GPU_C` | Çekirdek sıcaklığı | °C |
+| `GPU_yuk_yuzde` | Kart yükü | % |
+| `Guc_siniri_W` | Geçerli güç sınırı | W |
+| `Saat_nedeni` | `clocks_event_reasons.active` bit maskesi (onaltılık). `0x4` biti güç sınırının devrede olduğunu gösterir. Bu bit hiçbir satırda yoktur. | |
 
 ## power-plan-cpu.csv
 

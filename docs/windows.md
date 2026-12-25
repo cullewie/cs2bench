@@ -11,6 +11,7 @@ Windows 11 Pro (derleme 26300) ve CS2 için uygulanan ayarlar. BIOS ayarlarında
 | Donanım hızlandırmalı GPU zamanlaması (HAGS) | **Açık** (Ayarlar → Sistem → Ekran → Grafik) | Kapalıyken PC gecikmesi **+0,25 ms** ([ölçüm](#kurulum-ayarları-capframex-testleri)) |
 | Güç planı | **Dengeli**. Çekirdek park etme kapalı, işlemci boşta kalma açık. | İşlemci boşta kalma kapalıyken PC gecikmesi **+0,15 ms**. Çekirdek park edince kareden kareye fark **+%15** ([Güç planı](#güç-planı)). |
 | CS2 gölge kalitesi | **Düşük** | Yüksek iken PC gecikmesi **+0,25 ms** ([ölçüm](#cs2-ayarları-capframex-testleri)) |
+| CS2 MSAA | **Kapalı** | 2x iken PC gecikmesi **+0,24 ms** ([ölçüm](#msaa)) |
 | CS2 grafik API'si | **DX11** (varsayılan) | Vulkan ile PC gecikmesi **+1,08 ms** ([ölçüm](#cs2-ayarları-capframex-testleri)) |
 | NVIDIA kare kuyruğu | **1** | 2 iken PC gecikmesi **+0,08 ms** ([NVIDIA](#nvidia-ayarları-tek-tek-capframex)) |
 | Kesme yerleşimi (Interrupt Affinity) | Varsayılan | Ölçülmedi. GPU ve USB DPC işi zaten CPU 0'da çalışır ([DPC](#dpc-ve-kesme-gecikmesi)). |
@@ -135,7 +136,7 @@ Windows, GPU ve USB işini zaten CPU 0'da çalıştırır. Bu nedenle kesmeleri 
 
 **Sonuç:** Mevcut ayarlardan daha düşük gecikme veren bir seçenek çıkmadı.
 
-Bütün ayarların ortak grafiği: [Sonuçlar](results.md#48-ayarın-karşılaştırması).
+Bütün ayarların ortak grafiği: [Sonuçlar](results.md#51-ayarın-karşılaştırması).
 
 `G52` testinde NVIDIA profilinin tamamı değişti. 23.12 akşamı ve gecesi ayarlar tek tek ölçüldü. Koşullar [kurulum testleriyle](#kurulum-ayarları-capframex-testleri) aynıdır, ancak her blok 2 kayıt koşusudur. CapFrameX sensör okuması kapalıdır. Her testten sonra profil geri yüklendi.
 
@@ -204,8 +205,10 @@ Mevcut değerler: güç modu maksimum performans, doku filtreleme Yüksek perfor
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="img/gecikme-zaman-tr-dark.svg">
-<img src="img/gecikme-zaman-tr-light.svg" alt="Altı ayarda PC gecikmesinin 100 saniyelik benchmark boyunca değişimi" width="900">
+<img src="img/gecikme-zaman-tr-light.svg" alt="Sekiz ayarda PC gecikmesinin 100 saniyelik benchmark boyunca değişimi" width="900">
 </picture></p>
+
+MSAA ve ekran kartı panelleri 25.12 testlerindendir ([MSAA](#msaa), [Ekran kartı](gpu.md#gecikme-ve-güç-sınırı-2512)). Diğer paneller 23–24.12 testlerindendir.
 
 **Sonuç:** Vulkan ve gölge kalitesi Yüksek gecikmeyi uzattı. Mevcut ayarlardan ölçülebilir biçimde daha düşük gecikme veren bir seçenek çıkmadı.
 
@@ -239,6 +242,29 @@ Mevcut ayarlar: gölge Düşük, Reflex açık, Oyun Modu açık, tam ekran iyil
 - **Sınırlar:** Blok başına yalnızca 2 koşu vardır. `G114` kontrol bloğunda PC gecikmesi kaydedilmedi, nedeni bilinmiyor. Bu nedenle gecikme farkları `G102`, `G105` ve `G109` ortalamasına göredir (koşu aralığı 2,53–2,59 ms). Diğer farklar dört kontrol bloğuna göredir.
 - Custom OS paketinin servis testi atlandı, çünkü bu servisler ölçüm sırasında zaten çalışmıyordu.
 - Ham veri: [`capframex-runs.csv`](../data/capframex-runs.csv) ve [`capframex/`](../data/capframex), `G102` … `G114`.
+
+## MSAA
+
+**Sonuç:** MSAA 2x, PC gecikmesini 0,24 ms (%10) uzattı. Kareden kareye fark değişmedi.
+
+25.12 sabahı MSAA kapalı ve MSAA 2x, A-B-B-A sırasıyla ölçüldü. Her satır yeni bir CS2 işlemi, 1 ısınma ve 1 kayıt koşusudur. CS2'nin `console.log` kaydı her açılışta MSAA değerini doğruladı.
+
+**Koşullar:** Benchmark haritası, kayıt süresi (100 saniye), sürücü, çözünürlük ve gölge kalitesi [CS2 ayarları testleriyle](#cs2-ayarları-capframex-testleri) aynıdır. İki koşul farklıdır: ekran kartı hız aşırtmalı (+425 / +3000, 350 W) ve Reflex kapalı. Bu nedenle değerler yalnızca bu tablo içinde karşılaştırılabilir.
+
+| Oturum | MSAA | PC gecikmesi (ortalama / p99) | Kareden kareye fark | 5 ms üstü kare | Kare süresi p99 | %1 low | %0,1 low | FPS |
+|---|---|---|---|---|---|---|---|---|
+| `G116` | **Kapalı** | 2,45 / 4,38 ms | 0,265 ms | 0 | 2,78 ms | 337,2 | 294,8 | 1040,3 |
+| `G117` | 2x | 2,67 / 4,73 ms | 0,258 ms | 0 | 2,80 ms | 335,6 | 291,6 | 1009,9 |
+| `G118` | 2x | 2,68 / 4,79 ms | 0,258 ms | 0 | 2,79 ms | 335,9 | 292,1 | 1005,9 |
+| `G119` | **Kapalı** | 2,42 / 4,38 ms | 0,249 ms | 0 | 2,75 ms | 342,3 | 298,8 | 1057,8 |
+
+- **Gecikme:** 2x ile ortalama 0,24 ms (%10), p99 0,38 ms (%9) uzadı. Aynı ayarın iki kaydı arasındaki fark en çok 0,03 ms'dir.
+- **Fark sahneye göre değişir:** 100 saniyenin 18'inde 0,5 ms'den büyüktür. MSAA kapalı kayıtların en yavaş 25 saniyesinde ortalama +0,50 ms, kalan 75 saniyede +0,19 ms'dir.
+- **Akıcılık:** Kareden kareye fark ve 5 ms'den uzun kare sayısı aynıdır. Kare süresi p99 değeri %0,9 uzun, %1 low %1,2 düşüktür.
+- **FPS:** %3,9 düştü. Kare başına GPU süresi %7 arttı, CPU süresi %5 azaldı. Ortalama kart gücü 144 W'tan 153 W'a çıktı.
+- **Tekrar:** 25.12 gecesi yapılan [ekran kartı testinde](gpu.md#gecikme-ve-güç-sınırı-2512) aynı ayar (MSAA 2x, +425 / +3000, 350 W) 2,65 ms verdi. Bu testte 2,67 ms'dir.
+- **Sınırlar:** Ayar başına yalnızca 2 kayıt vardır. MSAA 4x ve 8x ölçülmedi.
+- Ham veri: [`capframex-runs.csv`](../data/capframex-runs.csv) ve [`capframex/`](../data/capframex), `G116` … `G119`. Kart saati ve gücü: [`capframex-gpu.csv`](../data/capframex-gpu.csv).
 
 ## Win32PrioritySeparation
 
@@ -315,12 +341,12 @@ Bazı rehberler Process Lasso ile CS2 dışındaki uygulamaların önceliğini d
 
 ## CS2 oyun içi ayarları
 
-Ekim ve Kasım ölçümlerinde bu ayarlar sabit tutuldu. Tek istisna gölge kalitesidir: 26.10'da Düşük'ten Yüksek'e alındı. 23–24.12 testlerinin farklı ayarları [test koşullarındadır](#kurulum-ayarları-capframex-testleri). Kaynak: `cs2_video.txt`.
+Ekim ve Kasım ölçümlerinde bu ayarlar sabit tutuldu. Tek istisna gölge kalitesidir: 26.10'da Düşük'ten Yüksek'e alındı. Aralık testlerinin farklı ayarları [23–24.12](#kurulum-ayarları-capframex-testleri) ve [25.12](#msaa) test koşullarındadır. Kaynak: `cs2_video.txt`.
 
 > [!NOTE]
-> Bu tablo ölçüm ayarlarını gösterir, öneri değildir. Gölge kalitesi ve Reflex dışındaki grafik ayarlarının etkisi ölçülmedi.
+> Bu tablo ölçüm ayarlarını gösterir, öneri değildir. Gölge kalitesi, MSAA ve Reflex dışındaki grafik ayarlarının etkisi ölçülmedi.
 >
-> - **NVIDIA Reflex:** Ekim ve Kasım ölçümlerinde kapalıydı, 23–24.12 testlerinde açıktı. Açık ve kapalı durumda ortalama PC gecikmesi aynıdır ([ölçüm](#cs2-ayarları-capframex-testleri)).
+> - **NVIDIA Reflex:** Ekim, Kasım ve 25.12 ölçümlerinde kapalıydı, 23–24.12 testlerinde açıktı. Açık ve kapalı durumda ortalama PC gecikmesi aynıdır ([ölçüm](#cs2-ayarları-capframex-testleri)).
 > - **`-condebug`:** Yalnızca ölçüm için gerekir. Oyun için gerekmez.
 > - **Anizotropik filtre:** NVIDIA genel ayarı oyun içi değeri geçersiz kılar. Gecikmeye etkisi yoktur ([ölçüm](#nvidia-ayarları-tek-tek-capframex)). İkisinden birini seçmeniz yeterlidir.
 
@@ -330,7 +356,7 @@ Ekim ve Kasım ölçümlerinde bu ayarlar sabit tutuldu. Tek istisna gölge kali
 | Yenileme hızı | 360 Hz |
 | V-Sync | Kapalı |
 | `fps_max` | 0 (sınırsız) |
-| MSAA | 2x |
+| MSAA | 2x. 23–24.12 testlerinde kapalıydı. |
 | Anizotropik filtre | 16x. 26.10'dan beri NVIDIA genel 3D ayarında anizotropik filtre kapalıdır. Bu ayar oyun içi 16x değerini geçersiz kılar. |
 | Gölge kalitesi | Yüksek (26.10'dan itibaren). Önceki ölçümler Düşük ile yapıldı. |
 | Doku kalitesi | Düşük |
@@ -343,6 +369,8 @@ Ekim ve Kasım ölçümlerinde bu ayarlar sabit tutuldu. Tek istisna gölge kali
 `-condebug` seçeneği, VProf sonuçlarının `console.log` dosyasına yazılması için gerekir.
 
 **Gölge kalitesi Yüksek:** PC gecikmesini 0,25 ms (%10) uzattı ([ölçüm](#cs2-ayarları-capframex-testleri)). Ortalama FPS'i Ekim ölçümünde %4,7 ([Ekran kartı](gpu.md#gölge-kalitesi-yüksek-ile-2610)), 24.12'de %6,2 düşürdü. Karşılığında rakip gölgeleri daha uzaktan ve daha net çizilir.
+
+**MSAA 2x:** PC gecikmesini 0,24 ms (%10) uzattı, ortalama FPS'i %3,9 düşürdü ([ölçüm](#msaa)).
 
 ## Oyun Modu
 

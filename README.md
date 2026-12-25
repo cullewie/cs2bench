@@ -50,7 +50,7 @@ Test yarıda kalırsa aynı komut kaldığı yerden devam eder. Yöntem: [CS2 La
 
 ## Sonuçlar
 
-Her satır, tek ayar değiştirilerek alınan 2 veya 3 benchmark kaydının ortalamasıdır. **Kontrol**, bu sistemin mevcut ayarlarıdır. Kontrol kayıtlarında PC gecikmesi 2,50 ile 2,59 ms arasında değişti. Bu aralığın içindeki bir fark, ayarın etkisi olarak görülemez.
+Her satır, tek ayar değiştirilerek alınan 2 veya 3 benchmark kaydının ortalamasıdır. Kalın satır kontroldür: aynı testte, ayar değiştirilmeden ölçülen durum. 23–24.12 kontrol kayıtlarında PC gecikmesi 2,50 ile 2,59 ms arasında değişti. Bu aralığın içindeki bir fark, ayarın etkisi olarak görülemez.
 
 ### CS2 ayarları
 
@@ -60,11 +60,15 @@ Her satır, tek ayar değiştirilerek alınan 2 veya 3 benchmark kaydının orta
 
 <p><img src="docs/img/windows-gecikme-tr.svg" alt="Windows ayarları: ortalama ve p99 PC gecikmesi" width="900"></p>
 
+### Ekran kartı hız aşırtma
+
+<p><img src="docs/img/gpu-gecikme-tr.svg" alt="Hız aşırtma ve güç sınırı: ortalama ve p99 PC gecikmesi" width="900"></p>
+
 ### Gecikme, saniye saniye
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="docs/img/gecikme-zaman-tr-dark.svg">
-<img src="docs/img/gecikme-zaman-tr-light.svg" alt="Altı ayarda PC gecikmesinin 100 saniyelik benchmark boyunca değişimi" width="900">
+<img src="docs/img/gecikme-zaman-tr-light.svg" alt="Sekiz ayarda PC gecikmesinin 100 saniyelik benchmark boyunca değişimi" width="900">
 </picture></p>
 
 **PC gecikmesi:** CS2'nin girdiyi okumasından karenin ekrana gönderilmesine kadar geçen süre. Yazılımla hesaplanır. Fare ve ekran paneli dahil değildir. **p99:** Karelerin %99'unda gecikme bu değerin altındadır.

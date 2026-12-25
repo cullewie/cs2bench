@@ -50,7 +50,7 @@ If a test is interrupted, the same command continues it.
 
 ## Results
 
-Each row is the average of 2 or 3 benchmark recordings with one setting changed. **Control** is the current settings of this system. PC latency varied between 2.50 and 2.59 ms in the control recordings. A difference inside this range cannot be read as an effect of the setting.
+Each row is the average of 2 or 3 benchmark recordings with one setting changed. The bold row is the control: the state measured in the same test without the change. PC latency varied between 2.50 and 2.59 ms in the control recordings of 23–24 December. A difference inside this range cannot be read as an effect of the setting.
 
 ### CS2 settings
 
@@ -70,14 +70,22 @@ Each row is the average of 2 or 3 benchmark recordings with one setting changed.
 
 <p><img src="img/nvidia-fps-en.svg" alt="NVIDIA settings: average FPS, 1 percent low and 0.1 percent low" width="900"></p>
 
+### GPU overclocking
+
+<p><img src="img/gpu-gecikme-en.svg" alt="Overclock and power limit: average and p99 PC latency" width="900"></p>
+
+<p><img src="img/gpu-capframex-fps-en.svg" alt="Overclock and power limit: average FPS, 1 percent low and 0.1 percent low" width="900"></p>
+
+In the 25 December test, +425 / +3000 shortened the PC latency by 0.15 ms. The highest measured card power was 190 W, so the power limit was not reached. No difference was measured between 350 W and 300 W.
+
 ### Latency, second by second
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="img/gecikme-zaman-en-dark.svg">
-<img src="img/gecikme-zaman-en-light.svg" alt="PC latency of six settings during the 100 second benchmark" width="900">
+<img src="img/gecikme-zaman-en-light.svg" alt="PC latency of eight settings during the 100 second benchmark" width="900">
 </picture></p>
 
-The lines are per-second averages over the runs. The benchmark follows the same path in every run.
+The lines are per-second averages over the runs. The benchmark follows the same path in every run. The control of each panel comes from its own test.
 
 ### Frame time, frame by frame
 
