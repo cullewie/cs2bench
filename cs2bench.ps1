@@ -38,7 +38,7 @@ try {
         $commit = (Invoke-RestMethod "https://api.github.com/repos/$repo/commits/main" -UseBasicParsing -TimeoutSec 60).sha
         $tree = Invoke-RestMethod "https://api.github.com/repos/$repo/git/trees/${commit}:app?recursive=1" -UseBasicParsing -TimeoutSec 60
         foreach ($f in @($tree.tree | Where-Object { $_.type -eq 'blob' })) {
-            if ($f.path -notmatch '^([A-Za-z0-9_-]+/)?[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$') { throw "Beklenmeyen dosya adi: $($f.path)" }
+            if ($f.path -cnotmatch '^([A-Za-z0-9_-]+/)?[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$') { throw "Beklenmeyen dosya adi: $($f.path)" }
             $file = Join-Path $stage $f.path.Replace('/', '\')
             [void](New-Item -ItemType Directory -Force (Split-Path $file))
             Invoke-WebRequest "https://raw.githubusercontent.com/$repo/$commit/app/$($f.path)" -OutFile $file -UseBasicParsing -TimeoutSec 120
